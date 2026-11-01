@@ -18,3 +18,6 @@ Aplikasi booking sewa lapangan olahraga. Pelanggan mencari dan memesan lapangan 
 ## Status
 
 Dalam pengembangan.
+
+## Next Steps
+- [ ] Setup migration untuk 12 tabel database sesuai ERD
