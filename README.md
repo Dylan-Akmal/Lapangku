@@ -32,3 +32,10 @@ Dalam pengembangan.
 
 ## Next Steps
 - [ ] Setup migration untuk 12 tabel database sesuai ERD
+
+## Cara Menjalankan Backend (Lokal)
+1. Buka terminal dan arahkan ke folder backend: `cd backend`
+2. Jalankan instalasi paket: `composer install`
+3. Pastikan database MySQL sudah menyala di XAMPP.
+4. Jalankan server lokal: `php artisan serve`
+5. API bisa diakses melalui `http://127.0.0.1:8000`
