@@ -33,6 +33,13 @@ Dalam pengembangan.
 ## Next Steps
 - [ ] Setup migration untuk 12 tabel database sesuai ERD
 
+## Struktur Direktori
+Proyek ini memisahkan setiap komponen ke dalam foldernya masing-masing:
+- `/backend` - API dan logika server (Laravel 12)
+- `/docs` - Dokumentasi proyek seperti ERD dan SRS
+- *(Mendatang)* `/web` - Dashboard admin dan pemilik lapangan (Vue 3)
+- *(Mendatang)* `/mobile` - Aplikasi pelanggan (Flutter)
+
 ## Cara Menjalankan Backend (Lokal)
 1. Buka terminal dan arahkan ke folder backend: `cd backend`
 2. Jalankan instalasi paket: `composer install`
