@@ -47,6 +47,12 @@ Proyek ini memisahkan setiap komponen ke dalam foldernya masing-masing:
 4. Jalankan server lokal: `php artisan serve`
 5. API bisa diakses melalui `http://127.0.0.1:8000`
 
+## Pengujian (Testing)
+Proyek ini dilengkapi dengan pengujian otomatis (*automated testing*) untuk memastikan API berjalan dengan baik. Untuk menjalankan pengujian, gunakan perintah berikut di dalam folder `backend`:
+
+```bash
+php artisan test
+
 ## Tim Pengembang
 - **Dylan Akmal Adi Mahendra** - *Fullstack Developer*
 
