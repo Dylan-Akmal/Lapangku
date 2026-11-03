@@ -46,3 +46,9 @@ Proyek ini memisahkan setiap komponen ke dalam foldernya masing-masing:
 3. Pastikan database MySQL sudah menyala di XAMPP.
 4. Jalankan server lokal: `php artisan serve`
 5. API bisa diakses melalui `http://127.0.0.1:8000`
+
+## Tim Pengembang
+- **Dylan Akmal Adi Mahendra** - *Fullstack Developer*
+
+## Lisensi
+Hak Cipta &copy; 2026 Lapangku. Proyek ini dikembangkan untuk keperluan akademik dan pengembangan portofolio.
