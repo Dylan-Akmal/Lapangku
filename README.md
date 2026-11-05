@@ -26,6 +26,9 @@ Sebelum menjalankan proyek ini secara lokal, pastikan perangkat Anda sudah terin
 - [SRS](docs/SRS.md)
 - [ERD](docs/ERD.md)
 
+## Desain UI/UX
+Rancangan antarmuka (UI) dan purwarupa (*prototype*) untuk aplikasi web maupun mobile disusun menggunakan Figma. Tautan desain akan ditambahkan saat memasuki fase pengembangan antarmuka.
+
 ## Status
 
 Dalam pengembangan.
