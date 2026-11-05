@@ -53,6 +53,9 @@ Proyek ini memisahkan setiap komponen ke dalam foldernya masing-masing:
 ## Pengujian (Testing)
 Proyek ini dilengkapi dengan pengujian otomatis (*automated testing*) untuk memastikan API berjalan dengan baik. Untuk menjalankan pengujian, gunakan perintah berikut di dalam folder `backend`:
 
+## Pelaporan Bug & Saran
+Jika Anda menemukan kendala (*bug*), *error*, atau memiliki saran fitur tambahan, silakan laporkan melalui tab [Issues](../../issues) di repositori GitHub ini dengan menyertakan detail masalah dan cara reproduksinya.
+
 ```bash
 php artisan test
 
