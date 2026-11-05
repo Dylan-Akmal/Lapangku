@@ -53,6 +53,14 @@ Proyek ini dilengkapi dengan pengujian otomatis (*automated testing*) untuk mema
 ```bash
 php artisan test
 
+## Panduan Kontribusi
+Jika Anda ingin berkontribusi pada proyek ini, silakan ikuti langkah berikut:
+1. Lakukan *Fork* pada repositori ini.
+2. Buat *branch* untuk fitur baru (`git checkout -b fitur-keren`).
+3. *Commit* perubahan Anda (`git commit -m "feat: menambah fitur keren"`).
+4. *Push* ke *branch* tersebut (`git push origin fitur-keren`).
+5. Ajukan *Pull Request* di repositori ini.
+
 ## Tim Pengembang
 - **Dylan Akmal Adi Mahendra** - *Fullstack Developer*
 
