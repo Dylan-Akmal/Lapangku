@@ -68,6 +68,12 @@ Jika Anda menemukan kendala (*bug*), *error*, atau memiliki saran fitur tambahan
 ```bash
 php artisan test
 
+## Strategi Deployment
+Rencana rilis untuk aplikasi Lapangku adalah sebagai berikut:
+- **Backend (API & Database):** VPS / Cloud Hosting (misal: Hostinger/Niagahoster)
+- **Web (Dashboard Admin):** Vercel atau Netlify
+- **Mobile (Aplikasi Pelanggan):** Google Play Store (Android)
+
 ## Panduan Kontribusi
 Jika Anda ingin berkontribusi pada proyek ini, silakan ikuti langkah berikut:
 1. Lakukan *Fork* pada repositori ini.
