@@ -34,6 +34,10 @@ Sebelum menjalankan proyek ini secara lokal, pastikan perangkat Anda sudah terin
 ## Desain UI/UX
 Rancangan antarmuka (UI) dan purwarupa (*prototype*) untuk aplikasi web maupun mobile disusun menggunakan Figma. Tautan desain akan ditambahkan saat memasuki fase pengembangan antarmuka.
 
+## Dokumentasi API (Postman)
+Seluruh *endpoint* API (termasuk *request*, *response*, dan *authentication*) didokumentasikan dan diuji menggunakan Postman. 
+Koleksi Postman (*Collection*) akan disertakan di dalam folder `docs/postman` saat *endpoint* mulai dikembangkan.
+
 ## Status
 
 Dalam pengembangan.
