@@ -82,6 +82,13 @@ Jika Anda ingin berkontribusi pada proyek ini, silakan ikuti langkah berikut:
 4. *Push* ke *branch* tersebut (`git push origin fitur-keren`).
 5. Ajukan *Pull Request* di repositori ini.
 
+## Alur Kerja Git (Git Flow)
+Proyek ini mengadopsi standar alur kerja Git untuk menjaga kerapian kode:
+- `main` - Berisi kode stabil yang siap rilis (*Production*).
+- `develop` - Berisi kode yang sedang diintegrasikan (*Staging/Testing*).
+- `feature/nama-fitur` - Digunakan saat mengembangkan fitur baru.
+- `bugfix/nama-bug` - Digunakan saat memperbaiki *error* atau kendala.
+
 ## Tim Pengembang
 - **Dylan Akmal Adi Mahendra** - *Fullstack Developer*
 
