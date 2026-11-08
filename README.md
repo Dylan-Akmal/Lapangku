@@ -95,5 +95,11 @@ Proyek ini mengadopsi standar alur kerja Git untuk menjaga kerapian kode:
 ## Tim Pengembang
 - **Dylan Akmal Adi Mahendra** - *Fullstack Developer*
 
+## Ucapan Terima Kasih (Acknowledgments)
+Terima kasih kepada komunitas sumber terbuka (*open-source*) dan teknologi luar biasa yang memungkinkan pengembangan aplikasi Lapangku:
+- [Laravel Community](https://laravel.com/) untuk kerangka kerja backend yang solid.
+- [Flutter Team](https://flutter.dev/) untuk SDK lintas platform.
+- [Vue.js](https://vuejs.org/) untuk ekosistem frontend yang reaktif.
+
 ## Lisensi
 Hak Cipta &copy; 2026 Lapangku. Proyek ini dikembangkan untuk keperluan akademik dan pengembangan portofolio.
