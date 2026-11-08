@@ -96,6 +96,13 @@ Jika Anda ingin berkontribusi pada proyek ini, silakan ikuti langkah berikut:
 4. *Push* ke *branch* tersebut (`git push origin fitur-keren`).
 5. Ajukan *Pull Request* di repositori ini.
 
+## FAQ (Tanya Jawab)
+**T: Apakah saya boleh menggunakan kode ini untuk proyek komersial?**  
+J: Silakan tinjau bagian Lisensi. Saat ini proyek ditujukan untuk edukasi dan portofolio.
+
+**T: Mengapa dipisah antara Vue (Web) dan Flutter (Mobile)?**  
+J: Vue digunakan untuk *dashboard* admin/pemilik yang kompleks di layar besar, sementara Flutter memberikan pengalaman natif yang cepat bagi pelanggan yang memesan lapangan *on-the-go*.
+
 ## Alur Kerja Git (Git Flow)
 Proyek ini mengadopsi standar alur kerja Git untuk menjaga kerapian kode:
 - `main` - Berisi kode stabil yang siap rilis (*Production*).
