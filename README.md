@@ -62,6 +62,13 @@ Proyek ini memisahkan setiap komponen ke dalam foldernya masing-masing:
 4. Jalankan server lokal: `php artisan serve`
 5. API bisa diakses melalui `http://127.0.0.1:8000`
 
+## Konfigurasi Lingkungan (*Environment*)
+Proyek ini menggunakan file `.env` untuk menyimpan konfigurasi sensitif. 
+1. Salin file `.env.example` menjadi `.env` (`cp .env.example .env`).
+2. Sesuaikan kredensial database pada blok `DB_*`.
+3. Jalankan `php artisan key:generate` untuk membuat *App Key* baru.
+*Catatan: Jangan pernah melakukan commit file `.env` Anda ke repositori publik.*
+
 ## Pengujian (Testing)
 Proyek ini dilengkapi dengan pengujian otomatis (*automated testing*) untuk memastikan API berjalan dengan baik. Untuk menjalankan pengujian, gunakan perintah berikut di dalam folder `backend`:
 
