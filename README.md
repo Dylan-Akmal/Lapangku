@@ -75,6 +75,10 @@ Proyek ini dilengkapi dengan pengujian otomatis (*automated testing*) untuk mema
 ## Pelaporan Bug & Saran
 Jika Anda menemukan kendala (*bug*), *error*, atau memiliki saran fitur tambahan, silakan laporkan melalui tab [Issues](../../issues) di repositori GitHub ini dengan menyertakan detail masalah dan cara reproduksinya.
 
+## Kebijakan Keamanan (*Security Policy*)
+Keamanan data pemilik lapangan dan pelanggan adalah prioritas. Jika Anda menemukan kerentanan atau celah keamanan kritis pada sistem ini, **jangan** membuka *Issue* publik. 
+Harap laporkan secara privat melalui email ke pengembang utama agar celah dapat ditutup sebelum diumumkan.
+
 ```bash
 php artisan test
 
