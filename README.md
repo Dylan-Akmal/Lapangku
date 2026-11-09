@@ -20,6 +20,13 @@ Aplikasi booking sewa lapangan olahraga. Pelanggan mencari dan memesan lapangan 
 - **Pelanggan (Aplikasi Mobile):** Pencarian lapangan olahraga, melihat ketersediaan jadwal real-time, booking, dan pembayaran.
 - **Pemilik (Dashboard Web):** Manajemen data lapangan, penetapan harga, validasi pembayaran, dan melihat laporan pendapatan.
 
+## Arsitektur Sistem
+Aplikasi Lapangku menggunakan pola arsitektur *Client-Server*:
+1. **RESTful API (Laravel):** Bertindak sebagai pusat data dan logika bisnis (Backend).
+2. **Mobile Client (Flutter):** Mengkonsumsi API menggunakan *token-based authentication* (Sanctum) untuk pelanggan.
+3. **Web Client (Vue.js):** SPA (*Single Page Application*) yang mengkonsumsi API yang sama untuk dasbor manajemen pemilik lapangan.
+Semua komunikasi antar sistem menggunakan format `JSON`.
+
 ## Persyaratan Sistem
 Sebelum menjalankan proyek ini secara lokal, pastikan perangkat Anda sudah terinstal:
 - [PHP](https://www.php.net/) (minimal versi 8.2)
