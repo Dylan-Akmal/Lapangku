@@ -126,6 +126,11 @@ Proyek ini mengadopsi standar alur kerja Git untuk menjaga kerapian kode:
 - `feature/nama-fitur` - Digunakan saat mengembangkan fitur baru.
 - `bugfix/nama-bug` - Digunakan saat memperbaiki *error* atau kendala.
 
+## Kontak & Dukungan
+Jika Anda memiliki pertanyaan lebih lanjut mengenai proyek ini, peluang kerja sama, atau diskusi terkait kode, silakan hubungi:
+- **Email:** dylanakmalam11@gmail.com
+- **GitHub:** [@Dylan-Akmal](https://github.com/Dylan-Akmal)
+
 ## Tim Pengembang
 - **Dylan Akmal Adi Mahendra** - *Fullstack Developer*
 
