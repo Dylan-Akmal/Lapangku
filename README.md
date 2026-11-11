@@ -64,6 +64,15 @@ Rancangan antarmuka (UI) dan purwarupa (*prototype*) untuk aplikasi web maupun m
 Seluruh *endpoint* API (termasuk *request*, *response*, dan *authentication*) didokumentasikan dan diuji menggunakan Postman. 
 Koleksi Postman (*Collection*) akan disertakan di dalam folder `docs/postman` saat *endpoint* mulai dikembangkan.
 
+### Highlight Endpoints API Utama
+Berikut adalah struktur inti dari API yang sedang dikembangkan (menggunakan awalan `/api/v1`):
+
+- `POST /login` - Otentikasi dan penerbitan token Sanctum.
+- `GET /venues` - Mengambil daftar lapangan olahraga beserta fasilitasnya.
+- `GET /venues/{id}/schedules` - Mengecek ketersediaan jam pada tanggal tertentu.
+- `POST /bookings` - Membuat pesanan lapangan baru.
+- `GET /owner/reports` - (Hanya Pemilik) Mendapatkan ringkasan pendapatan.
+
 ## Status
 
 Dalam pengembangan.
