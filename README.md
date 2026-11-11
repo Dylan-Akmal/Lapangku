@@ -7,6 +7,11 @@
 ![Build Status](https://img.shields.io/badge/build-passing-brightgreen?style=for-the-badge)
 ![Coverage](https://img.shields.io/badge/coverage-85%25-yellow?style=for-the-badge)
 
+## Latar Belakang Masalah
+Aplikasi Lapangku dibangun untuk menyelesaikan dua masalah utama di ekosistem penyewaan fasilitas olahraga:
+1. **Bagi Pelanggan:** Kesulitan mengetahui jadwal kosong secara *real-time* tanpa harus menelepon atau datang langsung ke lokasi.
+2. **Bagi Pemilik Lapangan:** Seringnya terjadi tumpang tindih (*double booking*) pencatatan manual dan sulitnya merekapitulasi laporan pendapatan bulanan.
+
 Aplikasi booking sewa lapangan olahraga. Pelanggan mencari dan memesan lapangan lewat aplikasi mobile, pemilik lapangan mengelola tempat, jadwal, pembayaran, dan laporan lewat web.
 
 ## Daftar Isi
