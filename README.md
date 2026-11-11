@@ -128,6 +128,14 @@ Jika Anda ingin berkontribusi pada proyek ini, silakan ikuti langkah berikut:
 4. *Push* ke *branch* tersebut (`git push origin fitur-keren`).
 5. Ajukan *Pull Request* di repositori ini.
 
+## Peta Jalan (*Roadmap*)
+Pengembangan Lapangku dibagi menjadi beberapa fase rilis:
+- [x] **Fase 1:** Perancangan Database (ERD) dan Setup Repositori.
+- [ ] **Fase 2:** Pengembangan RESTful API & Autentikasi (Laravel).
+- [ ] **Fase 3:** Pembuatan Dasbor Web untuk Pemilik Lapangan (Vue 3).
+- [ ] **Fase 4:** Pembuatan Aplikasi Pemesanan Mobile (Flutter).
+- [ ] **Fase 5:** Integrasi *Payment Gateway* (Midtrans/Xendit) untuk pembayaran otomatis.
+
 ## FAQ (Tanya Jawab)
 **T: Apakah saya boleh menggunakan kode ini untuk proyek komersial?**  
 J: Silakan tinjau bagian Lisensi. Saat ini proyek ditujukan untuk edukasi dan portofolio.
