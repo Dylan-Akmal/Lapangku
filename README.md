@@ -94,6 +94,11 @@ Proyek ini memisahkan setiap komponen ke dalam foldernya masing-masing:
 4. Jalankan server lokal: `php artisan serve`
 5. API bisa diakses melalui `http://127.0.0.1:8000`
 
+### Mengisi Data Percobaan (*Database Seeding*)
+Untuk memudahkan pengujian lokal, Anda dapat mengisi database dengan data *dummy* (akun admin, data lapangan, dll) dengan menjalankan perintah berikut di folder `backend`:
+```bash
+php artisan migrate --seed
+
 ## Konfigurasi Lingkungan (*Environment*)
 Proyek ini menggunakan file `.env` untuk menyimpan konfigurasi sensitif. 
 1. Salin file `.env.example` menjadi `.env` (`cp .env.example .env`).
