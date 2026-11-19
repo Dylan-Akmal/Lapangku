@@ -1,13 +1,12 @@
 <?php
 
-use Illuminate\Http\Request;
-use Illuminate\Support\Facades\Route;
-use App\Http\Controllers\Api\Auth\RegisterController;
 use App\Http\Controllers\Api\Auth\LoginController;
-
-Route::post('/login', LoginController::class)->middleware('throttle:10,1');
-
-Route::post('/register', RegisterController::class);
+use App\Http\Controllers\Api\Auth\LogoutController;
+use App\Http\Controllers\Api\Auth\RegisterController;
+use App\Http\Controllers\Api\Profile\MeController;
+use App\Http\Controllers\Api\Profile\UpdatePasswordController;
+use App\Http\Controllers\Api\Profile\UpdateProfileController;
+use Illuminate\Support\Facades\Route;
 
 Route::get('/health', function () {
     return response()->json([
@@ -18,6 +17,12 @@ Route::get('/health', function () {
     ]);
 });
 
-Route::get('/user', function (Request $request) {
-    return $request->user();
-})->middleware('auth:sanctum');
+Route::post('/register', RegisterController::class);
+Route::post('/login', LoginController::class)->middleware('throttle:10,1');
+
+Route::middleware('auth:sanctum')->group(function () {
+    Route::post('/logout', LogoutController::class);
+    Route::get('/me', MeController::class);
+    Route::put('/me', UpdateProfileController::class);
+    Route::put('/me/password', UpdatePasswordController::class);
+});
