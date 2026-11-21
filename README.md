@@ -57,7 +57,12 @@ php artisan test
 | PUT | `/api/me` | Ubah profil | Ya |
 | PUT | `/api/me/password` | Ubah kata sandi | Ya |
 | POST | `/api/logout` | Keluar (mencabut token saat ini) | Ya |
+| GET | `/api/owner/venues` | Daftar tempat milik pemilik (cari dengan `?search=`, 10 per halaman) | Ya (pemilik) |
+| POST | `/api/owner/venues` | Tambah tempat | Ya (pemilik) |
+| GET | `/api/owner/venues/{id}` | Detail satu tempat | Ya (pemilik) |
+| PUT | `/api/owner/venues/{id}` | Ubah tempat | Ya (pemilik) |
+| DELETE | `/api/owner/venues/{id}` | Hapus tempat (409 jika sudah punya pemesanan) | Ya (pemilik) |
 
 ## Status
 
-Backend: autentikasi selesai dan teruji otomatis. Berikutnya: pengelolaan tempat dan lapangan, ketersediaan jadwal, pemesanan, pembayaran, aplikasi web, dan aplikasi mobile.
+Backend: autentikasi dan pengelolaan tempat selesai dan teruji otomatis. Berikutnya: pengelolaan lapangan, aturan harga, ketersediaan jadwal, pemesanan, pembayaran, aplikasi web, dan aplikasi mobile.
