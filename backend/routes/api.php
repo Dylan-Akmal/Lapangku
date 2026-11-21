@@ -3,6 +3,11 @@
 use App\Http\Controllers\Api\Auth\LoginController;
 use App\Http\Controllers\Api\Auth\LogoutController;
 use App\Http\Controllers\Api\Auth\RegisterController;
+use App\Http\Controllers\Api\Owner\Venues\CreateVenueController;
+use App\Http\Controllers\Api\Owner\Venues\DeleteVenueController;
+use App\Http\Controllers\Api\Owner\Venues\ListVenuesController;
+use App\Http\Controllers\Api\Owner\Venues\ShowVenueController;
+use App\Http\Controllers\Api\Owner\Venues\UpdateVenueController;
 use App\Http\Controllers\Api\Profile\MeController;
 use App\Http\Controllers\Api\Profile\UpdatePasswordController;
 use App\Http\Controllers\Api\Profile\UpdateProfileController;
@@ -25,4 +30,12 @@ Route::middleware('auth:sanctum')->group(function () {
     Route::get('/me', MeController::class);
     Route::put('/me', UpdateProfileController::class);
     Route::put('/me/password', UpdatePasswordController::class);
+});
+
+Route::middleware(['auth:sanctum', 'role:owner'])->prefix('owner')->group(function () {
+    Route::get('/venues', ListVenuesController::class);
+    Route::post('/venues', CreateVenueController::class);
+    Route::get('/venues/{venue}', ShowVenueController::class)->whereNumber('venue');
+    Route::put('/venues/{venue}', UpdateVenueController::class)->whereNumber('venue');
+    Route::delete('/venues/{venue}', DeleteVenueController::class)->whereNumber('venue');
 });
