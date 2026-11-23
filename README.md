@@ -51,6 +51,7 @@ php artisan test
 | Method | Path | Keterangan | Perlu login |
 |---|---|---|---|
 | GET | `/api/health` | Pemeriksaan status API | Tidak |
+| GET | `/api/sport-types` | Daftar cabang olahraga | Tidak |
 | POST | `/api/register` | Daftar sebagai pelanggan atau pemilik | Tidak |
 | POST | `/api/login` | Masuk dan menerima token | Tidak |
 | GET | `/api/me` | Profil pengguna yang sedang masuk | Ya |
@@ -62,7 +63,12 @@ php artisan test
 | GET | `/api/owner/venues/{id}` | Detail satu tempat | Ya (pemilik) |
 | PUT | `/api/owner/venues/{id}` | Ubah tempat | Ya (pemilik) |
 | DELETE | `/api/owner/venues/{id}` | Hapus tempat (409 jika sudah punya pemesanan) | Ya (pemilik) |
+| GET | `/api/owner/venues/{id}/courts` | Daftar lapangan pada satu tempat | Ya (pemilik) |
+| POST | `/api/owner/venues/{id}/courts` | Tambah lapangan | Ya (pemilik) |
+| GET | `/api/owner/courts/{id}` | Detail satu lapangan | Ya (pemilik) |
+| PUT | `/api/owner/courts/{id}` | Ubah atau nonaktifkan lapangan | Ya (pemilik) |
+| DELETE | `/api/owner/courts/{id}` | Hapus lapangan (409 jika sudah punya pemesanan) | Ya (pemilik) |
 
 ## Status
 
-Backend: autentikasi dan pengelolaan tempat selesai dan teruji otomatis. Berikutnya: pengelolaan lapangan, aturan harga, ketersediaan jadwal, pemesanan, pembayaran, aplikasi web, dan aplikasi mobile.
+Backend: autentikasi, pengelolaan tempat, dan pengelolaan lapangan selesai dan teruji otomatis. Berikutnya: aturan harga per jam, penutupan lapangan, foto tempat, penelusuran dan ketersediaan jadwal, pemesanan, pembayaran, aplikasi web, dan aplikasi mobile.
