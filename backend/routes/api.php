@@ -3,6 +3,12 @@
 use App\Http\Controllers\Api\Auth\LoginController;
 use App\Http\Controllers\Api\Auth\LogoutController;
 use App\Http\Controllers\Api\Auth\RegisterController;
+use App\Http\Controllers\Api\ListSportTypesController;
+use App\Http\Controllers\Api\Owner\Courts\CreateCourtController;
+use App\Http\Controllers\Api\Owner\Courts\DeleteCourtController;
+use App\Http\Controllers\Api\Owner\Courts\ListCourtsController;
+use App\Http\Controllers\Api\Owner\Courts\ShowCourtController;
+use App\Http\Controllers\Api\Owner\Courts\UpdateCourtController;
 use App\Http\Controllers\Api\Owner\Venues\CreateVenueController;
 use App\Http\Controllers\Api\Owner\Venues\DeleteVenueController;
 use App\Http\Controllers\Api\Owner\Venues\ListVenuesController;
@@ -22,6 +28,8 @@ Route::get('/health', function () {
     ]);
 });
 
+Route::get('/sport-types', ListSportTypesController::class);
+
 Route::post('/register', RegisterController::class);
 Route::post('/login', LoginController::class)->middleware('throttle:10,1');
 
@@ -38,4 +46,10 @@ Route::middleware(['auth:sanctum', 'role:owner'])->prefix('owner')->group(functi
     Route::get('/venues/{venue}', ShowVenueController::class)->whereNumber('venue');
     Route::put('/venues/{venue}', UpdateVenueController::class)->whereNumber('venue');
     Route::delete('/venues/{venue}', DeleteVenueController::class)->whereNumber('venue');
+
+    Route::get('/venues/{venue}/courts', ListCourtsController::class)->whereNumber('venue');
+    Route::post('/venues/{venue}/courts', CreateCourtController::class)->whereNumber('venue');
+    Route::get('/courts/{court}', ShowCourtController::class)->whereNumber('court');
+    Route::put('/courts/{court}', UpdateCourtController::class)->whereNumber('court');
+    Route::delete('/courts/{court}', DeleteCourtController::class)->whereNumber('court');
 });
