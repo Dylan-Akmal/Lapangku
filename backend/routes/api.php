@@ -9,6 +9,10 @@ use App\Http\Controllers\Api\Owner\Courts\DeleteCourtController;
 use App\Http\Controllers\Api\Owner\Courts\ListCourtsController;
 use App\Http\Controllers\Api\Owner\Courts\ShowCourtController;
 use App\Http\Controllers\Api\Owner\Courts\UpdateCourtController;
+use App\Http\Controllers\Api\Owner\PriceRules\CreatePriceRuleController;
+use App\Http\Controllers\Api\Owner\PriceRules\DeletePriceRuleController;
+use App\Http\Controllers\Api\Owner\PriceRules\ListPriceRulesController;
+use App\Http\Controllers\Api\Owner\PriceRules\UpdatePriceRuleController;
 use App\Http\Controllers\Api\Owner\Venues\CreateVenueController;
 use App\Http\Controllers\Api\Owner\Venues\DeleteVenueController;
 use App\Http\Controllers\Api\Owner\Venues\ListVenuesController;
@@ -52,4 +56,9 @@ Route::middleware(['auth:sanctum', 'role:owner'])->prefix('owner')->group(functi
     Route::get('/courts/{court}', ShowCourtController::class)->whereNumber('court');
     Route::put('/courts/{court}', UpdateCourtController::class)->whereNumber('court');
     Route::delete('/courts/{court}', DeleteCourtController::class)->whereNumber('court');
+
+    Route::get('/courts/{court}/price-rules', ListPriceRulesController::class)->whereNumber('court');
+    Route::post('/courts/{court}/price-rules', CreatePriceRuleController::class)->whereNumber('court');
+    Route::put('/price-rules/{rule}', UpdatePriceRuleController::class)->whereNumber('rule');
+    Route::delete('/price-rules/{rule}', DeletePriceRuleController::class)->whereNumber('rule');
 });
