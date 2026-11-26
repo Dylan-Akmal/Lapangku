@@ -4,6 +4,9 @@ use App\Http\Controllers\Api\Auth\LoginController;
 use App\Http\Controllers\Api\Auth\LogoutController;
 use App\Http\Controllers\Api\Auth\RegisterController;
 use App\Http\Controllers\Api\ListSportTypesController;
+use App\Http\Controllers\Api\Owner\Closures\CreateClosureController;
+use App\Http\Controllers\Api\Owner\Closures\DeleteClosureController;
+use App\Http\Controllers\Api\Owner\Closures\ListClosuresController;
 use App\Http\Controllers\Api\Owner\Courts\CreateCourtController;
 use App\Http\Controllers\Api\Owner\Courts\DeleteCourtController;
 use App\Http\Controllers\Api\Owner\Courts\ListCourtsController;
@@ -61,4 +64,8 @@ Route::middleware(['auth:sanctum', 'role:owner'])->prefix('owner')->group(functi
     Route::post('/courts/{court}/price-rules', CreatePriceRuleController::class)->whereNumber('court');
     Route::put('/price-rules/{rule}', UpdatePriceRuleController::class)->whereNumber('rule');
     Route::delete('/price-rules/{rule}', DeletePriceRuleController::class)->whereNumber('rule');
+
+    Route::get('/courts/{court}/closures', ListClosuresController::class)->whereNumber('court');
+    Route::post('/courts/{court}/closures', CreateClosureController::class)->whereNumber('court');
+    Route::delete('/closures/{closure}', DeleteClosureController::class)->whereNumber('closure');
 });
