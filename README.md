@@ -68,7 +68,11 @@ php artisan test
 | GET | `/api/owner/courts/{id}` | Detail satu lapangan | Ya (pemilik) |
 | PUT | `/api/owner/courts/{id}` | Ubah atau nonaktifkan lapangan | Ya (pemilik) |
 | DELETE | `/api/owner/courts/{id}` | Hapus lapangan (409 jika sudah punya pemesanan) | Ya (pemilik) |
+| GET | `/api/owner/courts/{id}/price-rules` | Daftar aturan harga satu lapangan | Ya (pemilik) |
+| POST | `/api/owner/courts/{id}/price-rules` | Tambah aturan harga (jam penuh, tidak boleh tumpang tindih) | Ya (pemilik) |
+| PUT | `/api/owner/price-rules/{id}` | Ubah aturan harga | Ya (pemilik) |
+| DELETE | `/api/owner/price-rules/{id}` | Hapus aturan harga | Ya (pemilik) |
 
 ## Status
 
-Backend: autentikasi, pengelolaan tempat, dan pengelolaan lapangan selesai dan teruji otomatis. Berikutnya: aturan harga per jam, penutupan lapangan, foto tempat, penelusuran dan ketersediaan jadwal, pemesanan, pembayaran, aplikasi web, dan aplikasi mobile.
+Backend: autentikasi, pengelolaan tempat, lapangan, dan aturan harga selesai dan teruji otomatis. Berikutnya: penutupan lapangan, foto tempat, penelusuran dan ketersediaan jadwal, pemesanan, pembayaran, aplikasi web, dan aplikasi mobile.
