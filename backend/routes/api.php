@@ -5,6 +5,7 @@ use App\Http\Controllers\Api\Auth\LogoutController;
 use App\Http\Controllers\Api\Auth\RegisterController;
 use App\Http\Controllers\Api\Catalog\BrowseVenuesController;
 use App\Http\Controllers\Api\Catalog\ListCitiesController;
+use App\Http\Controllers\Api\Catalog\ShowAvailabilityController;
 use App\Http\Controllers\Api\Catalog\ViewVenueController;
 use App\Http\Controllers\Api\ListSportTypesController;
 use App\Http\Controllers\Api\Owner\Closures\CreateClosureController;
@@ -43,6 +44,7 @@ Route::get('/sport-types', ListSportTypesController::class);
 Route::get('/venues', BrowseVenuesController::class);
 Route::get('/venues/{venue}', ViewVenueController::class)->whereNumber('venue');
 Route::get('/cities', ListCitiesController::class);
+Route::get('/courts/{court}/availability', ShowAvailabilityController::class)->whereNumber('court');
 
 Route::post('/register', RegisterController::class);
 Route::post('/login', LoginController::class)->middleware('throttle:10,1');
