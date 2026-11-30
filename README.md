@@ -55,6 +55,7 @@ php artisan test
 | GET | `/api/venues` | Telusuri tempat: `search`, `city`, `sport`, `sort` (newest, rating, price), 10 per halaman | Tidak |
 | GET | `/api/venues/{id}` | Detail tempat beserta lapangan dan foto | Tidak |
 | GET | `/api/cities` | Daftar kota yang punya tempat aktif | Tidak |
+| GET | `/api/courts/{id}/availability?date=` | Jadwal per jam satu lapangan: status tersedia, terpesan, ditutup, atau lewat, beserta harga | Tidak |
 | POST | `/api/register` | Daftar sebagai pelanggan atau pemilik | Tidak |
 | POST | `/api/login` | Masuk dan menerima token | Tidak |
 | GET | `/api/me` | Profil pengguna yang sedang masuk | Ya |
@@ -81,4 +82,4 @@ php artisan test
 
 ## Status
 
-Backend: autentikasi, pengelolaan tempat, lapangan, aturan harga, penutupan lapangan, dan katalog publik selesai dan teruji otomatis. Berikutnya: ketersediaan jadwal per jam, foto tempat, pemesanan, pembayaran, aplikasi web, dan aplikasi mobile.
+Backend: autentikasi, pengelolaan tempat, lapangan, aturan harga, penutupan lapangan, katalog publik, dan ketersediaan jadwal selesai dan teruji otomatis. Berikutnya: pemesanan, pembayaran, foto tempat, aplikasi web, dan aplikasi mobile.
