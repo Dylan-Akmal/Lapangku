@@ -3,6 +3,9 @@
 use App\Http\Controllers\Api\Auth\LoginController;
 use App\Http\Controllers\Api\Auth\LogoutController;
 use App\Http\Controllers\Api\Auth\RegisterController;
+use App\Http\Controllers\Api\Catalog\BrowseVenuesController;
+use App\Http\Controllers\Api\Catalog\ListCitiesController;
+use App\Http\Controllers\Api\Catalog\ViewVenueController;
 use App\Http\Controllers\Api\ListSportTypesController;
 use App\Http\Controllers\Api\Owner\Closures\CreateClosureController;
 use App\Http\Controllers\Api\Owner\Closures\DeleteClosureController;
@@ -36,6 +39,10 @@ Route::get('/health', function () {
 });
 
 Route::get('/sport-types', ListSportTypesController::class);
+
+Route::get('/venues', BrowseVenuesController::class);
+Route::get('/venues/{venue}', ViewVenueController::class)->whereNumber('venue');
+Route::get('/cities', ListCitiesController::class);
 
 Route::post('/register', RegisterController::class);
 Route::post('/login', LoginController::class)->middleware('throttle:10,1');
