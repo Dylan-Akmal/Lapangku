@@ -63,6 +63,8 @@ php artisan test
 | PUT | `/api/me/password` | Ubah kata sandi | Ya |
 | POST | `/api/logout` | Keluar (mencabut token saat ini) | Ya |
 | POST | `/api/bookings` | Buat pemesanan (409 jika bentrok, batas bayar 60 menit) | Ya (pelanggan) |
+| GET | `/api/bookings` | Riwayat pemesanan (`?status=`, `?upcoming=true`, 10 per halaman) | Ya (pelanggan) |
+| GET | `/api/bookings/{id}` | Detail pemesanan beserta info rekening saat menunggu pembayaran | Ya (pelanggan) |
 | GET | `/api/owner/venues` | Daftar tempat milik pemilik (cari dengan `?search=`, 10 per halaman) | Ya (pemilik) |
 | POST | `/api/owner/venues` | Tambah tempat | Ya (pemilik) |
 | GET | `/api/owner/venues/{id}` | Detail satu tempat | Ya (pemilik) |
