@@ -30,6 +30,8 @@ use App\Http\Controllers\Api\Profile\UpdatePasswordController;
 use App\Http\Controllers\Api\Profile\UpdateProfileController;
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\Api\Customer\CreateBookingController;
+use App\Http\Controllers\Api\Customer\ListBookingsController;
+use App\Http\Controllers\Api\Customer\ShowBookingController;
 
 Route::get('/health', function () {
     return response()->json([
@@ -56,7 +58,11 @@ Route::middleware('auth:sanctum')->group(function () {
     Route::put('/me', UpdateProfileController::class);
     Route::put('/me/password', UpdatePasswordController::class);
 
-    Route::post('/bookings', CreateBookingController::class)->middleware('role:customer');
+    Route::middleware('role:customer')->group(function () {
+        Route::get('/bookings', ListBookingsController::class);
+        Route::post('/bookings', CreateBookingController::class);
+        Route::get('/bookings/{booking}', ShowBookingController::class)->whereNumber('booking');
+    });
 });
 
 Route::middleware(['auth:sanctum', 'role:owner'])->prefix('owner')->group(function () {
