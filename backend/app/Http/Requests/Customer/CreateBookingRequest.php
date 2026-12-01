@@ -3,6 +3,7 @@
 namespace App\Http\Requests\Customer;
 
 use App\Services\BookingService;
+use Carbon\Carbon;
 use Illuminate\Foundation\Http\FormRequest;
 use Illuminate\Validation\Validator;
 
@@ -37,9 +38,11 @@ class CreateBookingRequest extends FormRequest
                     return;
                 }
 
-                $start = $this->input('booking_date').' '.$this->input('start_time');
+                $start = Carbon::parse(
+                    $this->input('booking_date').' '.$this->input('start_time')
+                );
 
-                if (strtotime($start) <= time()) {
+                if ($start->lte(now())) {
                     $validator->errors()->add('start_time', 'Jam mulai sudah lewat.');
                 }
             },
