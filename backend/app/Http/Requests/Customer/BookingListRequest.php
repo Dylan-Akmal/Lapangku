@@ -26,7 +26,9 @@ class BookingListRequest extends FormRequest
                     Booking::STATUS_EXPIRED,
                 ]),
             ],
-            'upcoming' => ['nullable', 'boolean'],
+            // Aturan "boolean" bawaan menolak teks "true" dari query string,
+            // jadi nilai yang diterima ditulis sendiri di sini.
+            'upcoming' => ['nullable', Rule::in(['1', '0', 'true', 'false', true, false])],
         ];
     }
 
@@ -34,6 +36,7 @@ class BookingListRequest extends FormRequest
     {
         return [
             'status.in' => 'Status harus salah satu dari: pending_payment, confirmed, completed, cancelled, expired.',
+            'upcoming.in' => 'Nilai upcoming harus true atau false.',
         ];
     }
 }
