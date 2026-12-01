@@ -2,12 +2,23 @@
 
 namespace App\Http\Resources;
 
+use App\Models\Booking;
 use Illuminate\Http\Request;
 use Illuminate\Http\Resources\Json\JsonResource;
 
 /** @mixin \App\Models\Booking */
 class BookingResource extends JsonResource
 {
+    private bool $withPaymentInfo = false;
+
+    /** Sertakan rekening tempat (hanya dipakai di halaman detail). */
+    public function withPaymentInfo(): static
+    {
+        $this->withPaymentInfo = true;
+
+        return $this;
+    }
+
     public function toArray(Request $request): array
     {
         return [
@@ -37,9 +48,25 @@ class BookingResource extends JsonResource
                         'name' => $this->court->venue->name,
                         'address' => $this->court->venue->address,
                         'city' => $this->court->venue->city,
+                        'phone' => $this->court->venue->phone,
+                        'cancellation_hours' => $this->court->venue->cancellation_hours,
                     ]
                 ),
             ]),
+            'payment_info' => $this->when(
+                $this->withPaymentInfo
+                    && $this->status === Booking::STATUS_PENDING_PAYMENT
+                    && $this->relationLoaded('court')
+                    && $this->court?->relationLoaded('venue')
+                    && $this->court->venue,
+                fn () => [
+                    'bank_name' => $this->court->venue->payment_bank_name,
+                    'account_number' => $this->court->venue->payment_account_number,
+                    'account_holder' => $this->court->venue->payment_account_holder,
+                    'amount' => $this->total_price,
+                    'pay_before' => $this->expires_at?->format('Y-m-d H:i'),
+                ]
+            ),
             'created_at' => $this->created_at?->toIso8601String(),
         ];
     }
