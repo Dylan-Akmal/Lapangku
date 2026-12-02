@@ -32,6 +32,8 @@ use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\Api\Customer\CreateBookingController;
 use App\Http\Controllers\Api\Customer\ListBookingsController;
 use App\Http\Controllers\Api\Customer\ShowBookingController;
+use App\Http\Controllers\Api\Customer\UploadPaymentProofController;
+use App\Http\Controllers\Api\ShowPaymentProofController;
 
 Route::get('/health', function () {
     return response()->json([
@@ -58,10 +60,13 @@ Route::middleware('auth:sanctum')->group(function () {
     Route::put('/me', UpdateProfileController::class);
     Route::put('/me/password', UpdatePasswordController::class);
 
+    Route::get('/payments/{payment}/proof', ShowPaymentProofController::class)->whereNumber('payment');
+
     Route::middleware('role:customer')->group(function () {
         Route::get('/bookings', ListBookingsController::class);
         Route::post('/bookings', CreateBookingController::class);
         Route::get('/bookings/{booking}', ShowBookingController::class)->whereNumber('booking');
+        Route::post('/bookings/{booking}/payments', UploadPaymentProofController::class)->whereNumber('booking');
     });
 });
 
