@@ -5,6 +5,7 @@ namespace App\Models;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
+use Illuminate\Database\Eloquent\Builder;
 
 class Payment extends Model
 {
@@ -33,6 +34,15 @@ class Payment extends Model
             'amount' => 'integer',
             'verified_at' => 'datetime',
         ];
+    }
+
+        /** Hanya pembayaran pada pemesanan di lapangan milik pemilik tertentu. */
+    public function scopeOwnedBy(Builder $query, User $owner): Builder
+    {
+        return $query->whereHas(
+            'booking',
+            fn (Builder $booking) => $booking->ownedBy($owner)
+        );
     }
 
     public function booking(): BelongsTo

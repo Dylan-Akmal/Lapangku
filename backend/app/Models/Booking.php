@@ -63,6 +63,15 @@ class Booking extends Model
         ]);
     }
 
+        /** Hanya pemesanan di lapangan milik pemilik tertentu. */
+    public function scopeOwnedBy(Builder $query, User $owner): Builder
+    {
+        return $query->whereHas(
+            'court',
+            fn (Builder $court) => $court->ownedBy($owner)
+        );
+    }
+
     public function court(): BelongsTo
     {
         return $this->belongsTo(Court::class);
