@@ -65,6 +65,8 @@ php artisan test
 | POST | `/api/bookings` | Buat pemesanan (409 jika bentrok, batas bayar 60 menit) | Ya (pelanggan) |
 | GET | `/api/bookings` | Riwayat pemesanan (`?status=`, `?upcoming=true`, 10 per halaman) | Ya (pelanggan) |
 | GET | `/api/bookings/{id}` | Detail pemesanan beserta info rekening saat menunggu pembayaran | Ya (pelanggan) |
+| POST | `/api/bookings/{id}/payments` | Unggah bukti transfer (gambar, maks 4 MB) | Ya (pelanggan) |
+| GET | `/api/payments/{id}/proof` | Lihat bukti transfer (hanya pemesan dan pemilik tempat) | Ya |
 | GET | `/api/owner/venues` | Daftar tempat milik pemilik (cari dengan `?search=`, 10 per halaman) | Ya (pemilik) |
 | POST | `/api/owner/venues` | Tambah tempat | Ya (pemilik) |
 | GET | `/api/owner/venues/{id}` | Detail satu tempat | Ya (pemilik) |
@@ -85,4 +87,4 @@ php artisan test
 
 ## Status
 
-Backend: autentikasi, pengelolaan tempat, lapangan, aturan harga, penutupan, katalog publik, ketersediaan jadwal, dan pembuatan pemesanan selesai dan teruji otomatis. Berikutnya: daftar dan detail pemesanan, pembayaran, pembatalan, aplikasi web, dan aplikasi mobile.
+Backend: autentikasi, pengelolaan tempat dan lapangan, aturan harga, penutupan, katalog publik, ketersediaan jadwal, pemesanan, dan unggah bukti pembayaran selesai dan teruji otomatis. Berikutnya: verifikasi pembayaran oleh pemilik, pembatalan, kedaluwarsa otomatis, aplikasi web, dan aplikasi mobile.
