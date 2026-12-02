@@ -65,6 +65,7 @@ php artisan test
 | POST | `/api/bookings` | Buat pemesanan (409 jika bentrok, batas bayar 60 menit) | Ya (pelanggan) |
 | GET | `/api/bookings` | Riwayat pemesanan (`?status=`, `?upcoming=true`, 10 per halaman) | Ya (pelanggan) |
 | GET | `/api/bookings/{id}` | Detail pemesanan beserta info rekening saat menunggu pembayaran | Ya (pelanggan) |
+| POST | `/api/bookings/{id}/cancel` | Batalkan pemesanan (mengikuti kebijakan jam tempat) | Ya (pelanggan) |
 | POST | `/api/bookings/{id}/payments` | Unggah bukti transfer (gambar, maks 4 MB) | Ya (pelanggan) |
 | GET | `/api/payments/{id}/proof` | Lihat bukti transfer (hanya pemesan dan pemilik tempat) | Ya |
 | GET | `/api/owner/venues` | Daftar tempat milik pemilik (cari dengan `?search=`, 10 per halaman) | Ya (pemilik) |
@@ -87,7 +88,21 @@ php artisan test
 | GET | `/api/owner/bookings` | Pemesanan di tempat pemilik (`venue_id`, `court_id`, `date`, `status`, `needs_review`) | Ya (pemilik) |
 | POST | `/api/owner/payments/{id}/verify` | Verifikasi pembayaran, pemesanan menjadi terkonfirmasi | Ya (pemilik) |
 | POST | `/api/owner/payments/{id}/reject` | Tolak pembayaran dengan alasan | Ya (pemilik) |
+| POST | `/api/owner/bookings/{id}/cancel` | Batalkan pemesanan di tempat pemilik dengan alasan | Ya (pemilik) |
+
+## Tugas Terjadwal
+
+| Perintah | Jadwal | Fungsi |
+|---|---|---|
+| `bookings:expire` | tiap 5 menit | Menandai pemesanan yang lewat batas bayar sebagai kedaluwarsa dan melepas slotnya |
+| `bookings:complete` | tiap jam | Menandai pemesanan terkonfirmasi yang waktunya sudah lewat sebagai selesai |
+
+Di server, jalankan penjadwal Laravel dengan satu entri cron:
+
+```bash
+* * * * * cd /path/ke/backend && php artisan schedule:run >> /dev/null 2>&1
+```
 
 ## Status
 
-Backend: autentikasi, pengelolaan tempat dan lapangan, aturan harga, penutupan, katalog publik, ketersediaan jadwal, pemesanan, pembayaran, dan verifikasi oleh pemilik selesai dan teruji otomatis. Berikutnya: pembatalan, kedaluwarsa otomatis, laporan, aplikasi web, dan aplikasi mobile.
+Backend: seluruh siklus pemesanan selesai dan teruji otomatis, dari penelusuran, ketersediaan jadwal, pemesanan, pembayaran, verifikasi, pembatalan, sampai kedaluwarsa otomatis. Berikutnya: laporan pendapatan pemilik, aplikasi web, dan aplikasi mobile.
