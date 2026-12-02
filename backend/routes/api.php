@@ -25,6 +25,9 @@ use App\Http\Controllers\Api\Owner\Venues\DeleteVenueController;
 use App\Http\Controllers\Api\Owner\Venues\ListVenuesController;
 use App\Http\Controllers\Api\Owner\Venues\ShowVenueController;
 use App\Http\Controllers\Api\Owner\Venues\UpdateVenueController;
+use App\Http\Controllers\Api\Owner\Bookings\ListVenueBookingsController;
+use App\Http\Controllers\Api\Owner\Bookings\RejectPaymentController;
+use App\Http\Controllers\Api\Owner\Bookings\VerifyPaymentController;
 use App\Http\Controllers\Api\Profile\MeController;
 use App\Http\Controllers\Api\Profile\UpdatePasswordController;
 use App\Http\Controllers\Api\Profile\UpdateProfileController;
@@ -34,6 +37,7 @@ use App\Http\Controllers\Api\Customer\ListBookingsController;
 use App\Http\Controllers\Api\Customer\ShowBookingController;
 use App\Http\Controllers\Api\Customer\UploadPaymentProofController;
 use App\Http\Controllers\Api\ShowPaymentProofController;
+
 
 Route::get('/health', function () {
     return response()->json([
@@ -91,4 +95,8 @@ Route::middleware(['auth:sanctum', 'role:owner'])->prefix('owner')->group(functi
     Route::get('/courts/{court}/closures', ListClosuresController::class)->whereNumber('court');
     Route::post('/courts/{court}/closures', CreateClosureController::class)->whereNumber('court');
     Route::delete('/closures/{closure}', DeleteClosureController::class)->whereNumber('closure');
+
+    Route::get('/bookings', ListVenueBookingsController::class);
+    Route::post('/payments/{payment}/verify', VerifyPaymentController::class)->whereNumber('payment');
+    Route::post('/payments/{payment}/reject', RejectPaymentController::class)->whereNumber('payment');
 });
