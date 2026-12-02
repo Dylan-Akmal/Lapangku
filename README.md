@@ -84,7 +84,10 @@ php artisan test
 | GET | `/api/owner/courts/{id}/closures` | Daftar penutupan lapangan (`?include_past=true` untuk yang sudah lewat) | Ya (pemilik) |
 | POST | `/api/owner/courts/{id}/closures` | Tutup lapangan pada rentang waktu (409 jika bentrok pemesanan aktif) | Ya (pemilik) |
 | DELETE | `/api/owner/closures/{id}` | Hapus penutupan | Ya (pemilik) |
+| GET | `/api/owner/bookings` | Pemesanan di tempat pemilik (`venue_id`, `court_id`, `date`, `status`, `needs_review`) | Ya (pemilik) |
+| POST | `/api/owner/payments/{id}/verify` | Verifikasi pembayaran, pemesanan menjadi terkonfirmasi | Ya (pemilik) |
+| POST | `/api/owner/payments/{id}/reject` | Tolak pembayaran dengan alasan | Ya (pemilik) |
 
 ## Status
 
-Backend: autentikasi, pengelolaan tempat dan lapangan, aturan harga, penutupan, katalog publik, ketersediaan jadwal, pemesanan, dan unggah bukti pembayaran selesai dan teruji otomatis. Berikutnya: verifikasi pembayaran oleh pemilik, pembatalan, kedaluwarsa otomatis, aplikasi web, dan aplikasi mobile.
+Backend: autentikasi, pengelolaan tempat dan lapangan, aturan harga, penutupan, katalog publik, ketersediaan jadwal, pemesanan, pembayaran, dan verifikasi oleh pemilik selesai dan teruji otomatis. Berikutnya: pembatalan, kedaluwarsa otomatis, laporan, aplikasi web, dan aplikasi mobile.
