@@ -46,6 +46,23 @@ cd backend
 php artisan test
 ```
 
+## Data Demo
+
+Untuk mengisi database dengan contoh tempat, lapangan, pemesanan, dan ulasan:
+
+```bash
+cd backend
+php artisan migrate:fresh --seed --seeder=DemoDataSeeder
+```
+
+Akun contoh (kata sandi semuanya `rahasia123`):
+
+| Email | Peran |
+|---|---|
+| `owner@lapangku.test` | Pemilik, punya dua tempat di Bandung |
+| `owner2@lapangku.test` | Pemilik, satu tempat di Surabaya |
+| `dylan@lapangku.test` | Pelanggan |
+
 ## Endpoint yang Tersedia
 
 | Method | Path | Keterangan | Perlu login |
