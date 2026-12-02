@@ -109,6 +109,7 @@ class ReportService
     }
 
     /** Jam terpakai dibagi jam yang tersedia, dalam persen. */
+    /** Jam terpakai dibagi jam yang tersedia, dalam persen. */
     private function occupancyRate(User $owner, Carbon $start, Carbon $end, ?int $venueId): float
     {
         $days = $start->daysInMonth;
@@ -123,7 +124,9 @@ class ReportService
         foreach ($venues as $venue) {
             $open = Carbon::parse($venue->open_time);
             $close = Carbon::parse($venue->close_time);
-            $hoursPerDay = max(0, $close->diffInHours($open));
+
+            // Carbon 3 memberi selisih bertanda, jadi hitung dari buka ke tutup.
+            $hoursPerDay = (int) abs($open->diffInHours($close));
 
             $availableHours += $hoursPerDay * $venue->courts_count * $days;
         }
