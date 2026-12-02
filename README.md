@@ -89,6 +89,8 @@ php artisan test
 | POST | `/api/owner/payments/{id}/verify` | Verifikasi pembayaran, pemesanan menjadi terkonfirmasi | Ya (pemilik) |
 | POST | `/api/owner/payments/{id}/reject` | Tolak pembayaran dengan alasan | Ya (pemilik) |
 | POST | `/api/owner/bookings/{id}/cancel` | Batalkan pemesanan di tempat pemilik dengan alasan | Ya (pemilik) |
+| GET | `/api/owner/summary` | Ringkasan dashboard pemilik | Ya (pemilik) |
+| GET | `/api/owner/reports/monthly` | Laporan bulanan: pendapatan, status, okupansi, per lapangan (`year`, `month`, `venue_id`) | Ya (pemilik) |
 
 ## Tugas Terjadwal
 
@@ -105,4 +107,4 @@ Di server, jalankan penjadwal Laravel dengan satu entri cron:
 
 ## Status
 
-Backend: seluruh siklus pemesanan selesai dan teruji otomatis, dari penelusuran, ketersediaan jadwal, pemesanan, pembayaran, verifikasi, pembatalan, sampai kedaluwarsa otomatis. Berikutnya: laporan pendapatan pemilik, aplikasi web, dan aplikasi mobile.
+Backend selesai dan teruji otomatis: autentikasi, pengelolaan tempat dan lapangan, aturan harga, penutupan, katalog publik, ketersediaan jadwal, pemesanan, pembayaran, verifikasi, pembatalan, kedaluwarsa otomatis, dan laporan pemilik. Berikutnya: aplikasi web Vue 3 untuk pemilik dan aplikasi mobile Flutter untuk pelanggan.
