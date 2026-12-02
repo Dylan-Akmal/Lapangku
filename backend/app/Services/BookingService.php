@@ -68,6 +68,94 @@ class BookingService
         });
     }
 
+        /**
+     * Batalkan pemesanan dan lepaskan slotnya.
+     *
+     * @throws BookingConflictException bila status tidak memungkinkan pembatalan
+     */
+    public function cancel(Booking $booking, ?string $reason, bool $byOwner = false): Booking
+    {
+        return DB::transaction(function () use ($booking, $reason, $byOwner) {
+            $booking = Booking::whereKey($booking->id)->lockForUpdate()->firstOrFail();
+
+            if (! in_array($booking->status, [
+                Booking::STATUS_PENDING_PAYMENT,
+                Booking::STATUS_CONFIRMED,
+            ], true)) {
+                throw new BookingConflictException('Pemesanan ini sudah tidak dapat dibatalkan.');
+            }
+
+            if (! $byOwner) {
+                $this->assertCustomerMayCancel($booking);
+            }
+
+            $booking->update([
+                'status' => Booking::STATUS_CANCELLED,
+                'cancelled_at' => now(),
+                'cancel_reason' => $reason,
+                'expires_at' => null,
+            ]);
+
+            // Slot dilepas agar jamnya dapat dipesan orang lain.
+            $booking->slots()->delete();
+
+            return $booking->refresh();
+        });
+    }
+
+    private function assertCustomerMayCancel(Booking $booking): void
+    {
+        if ($booking->status !== Booking::STATUS_CONFIRMED) {
+            return;
+        }
+
+        $hours = $booking->court?->venue?->cancellation_hours ?? 24;
+        $start = Carbon::parse($booking->booking_date->toDateString().' '.$booking->start_time);
+
+        if (now()->diffInMinutes($start, false) < $hours * 60) {
+            throw new BookingConflictException(
+                "Pembatalan hanya dapat dilakukan paling lambat {$hours} jam sebelum waktu main."
+            );
+        }
+    }
+
+    /**
+     * Tandai pemesanan yang melewati batas pembayaran sebagai kedaluwarsa.
+     *
+     * @return int jumlah pemesanan yang diubah
+     */
+    public function expireOverduePayments(): int
+    {
+        $bookings = Booking::query()
+            ->where('status', Booking::STATUS_PENDING_PAYMENT)
+            ->whereNotNull('expires_at')
+            ->where('expires_at', '<', now())
+            ->get();
+
+        foreach ($bookings as $booking) {
+            DB::transaction(function () use ($booking) {
+                $booking->update(['status' => Booking::STATUS_EXPIRED]);
+                $booking->slots()->delete();
+            });
+        }
+
+        return $bookings->count();
+    }
+
+    /**
+     * Tandai pemesanan terkonfirmasi yang waktunya sudah lewat sebagai selesai.
+     * Slot tidak dilepas karena menjadi catatan okupansi.
+     *
+     * @return int jumlah pemesanan yang diubah
+     */
+    public function completeFinishedBookings(): int
+    {
+        return Booking::query()
+            ->where('status', Booking::STATUS_CONFIRMED)
+            ->whereRaw("TIMESTAMP(booking_date, end_time) <= ?", [now()])
+            ->update(['status' => Booking::STATUS_COMPLETED]);
+    }
+
     private function assertCourtIsBookable(Court $court): void
     {
         $venue = $court->venue;

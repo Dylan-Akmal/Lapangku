@@ -37,6 +37,8 @@ use App\Http\Controllers\Api\Customer\ListBookingsController;
 use App\Http\Controllers\Api\Customer\ShowBookingController;
 use App\Http\Controllers\Api\Customer\UploadPaymentProofController;
 use App\Http\Controllers\Api\ShowPaymentProofController;
+use App\Http\Controllers\Api\Customer\CancelBookingController;
+use App\Http\Controllers\Api\Owner\Bookings\CancelVenueBookingController;
 
 
 Route::get('/health', function () {
@@ -71,6 +73,7 @@ Route::middleware('auth:sanctum')->group(function () {
         Route::post('/bookings', CreateBookingController::class);
         Route::get('/bookings/{booking}', ShowBookingController::class)->whereNumber('booking');
         Route::post('/bookings/{booking}/payments', UploadPaymentProofController::class)->whereNumber('booking');
+        Route::post('/bookings/{booking}/cancel', CancelBookingController::class)->whereNumber('booking');
     });
 });
 
@@ -99,4 +102,6 @@ Route::middleware(['auth:sanctum', 'role:owner'])->prefix('owner')->group(functi
     Route::get('/bookings', ListVenueBookingsController::class);
     Route::post('/payments/{payment}/verify', VerifyPaymentController::class)->whereNumber('payment');
     Route::post('/payments/{payment}/reject', RejectPaymentController::class)->whereNumber('payment');
+    
+    Route::post('/bookings/{booking}/cancel', CancelVenueBookingController::class)->whereNumber('booking');
 });
