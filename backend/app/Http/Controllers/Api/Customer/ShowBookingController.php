@@ -12,7 +12,10 @@ class ShowBookingController extends Controller
     public function __invoke(Request $request, int $booking): JsonResponse
     {
         $booking = $request->user()->bookings()
-            ->with('court.venue')
+            ->with([
+                'court.venue',
+                'payments' => fn ($payments) => $payments->latest('id'),
+            ])
             ->findOrFail($booking);
 
         return response()->json([

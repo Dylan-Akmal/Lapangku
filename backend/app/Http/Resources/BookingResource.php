@@ -5,6 +5,7 @@ namespace App\Http\Resources;
 use App\Models\Booking;
 use Illuminate\Http\Request;
 use Illuminate\Http\Resources\Json\JsonResource;
+use App\Http\Resources\PaymentResource;
 
 /** @mixin \App\Models\Booking */
 class BookingResource extends JsonResource
@@ -53,6 +54,7 @@ class BookingResource extends JsonResource
                     ]
                 ),
             ]),
+            'payments' => PaymentResource::collection($this->whenLoaded('payments')),
             'payment_info' => $this->when(
                 $this->withPaymentInfo
                     && $this->status === Booking::STATUS_PENDING_PAYMENT
