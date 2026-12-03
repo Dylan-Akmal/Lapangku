@@ -175,10 +175,16 @@ onMounted(load)
               </span>
             </td>
             <td class="px-4 py-3">
-              <div class="flex gap-2">
+            <div class="flex gap-2">
+                <RouterLink
+                  :to="`/lapangan/${court.id}/jadwal`"
+                  class="text-emerald-600 hover:underline"
+                >
+                  Harga
+                </RouterLink>
                 <button class="text-slate-600 hover:text-emerald-600" @click="openEdit(court)">Ubah</button>
                 <button class="text-slate-600 hover:text-red-600" @click="remove(court)">Hapus</button>
-              </div>
+            </div>
             </td>
           </tr>
         </tbody>
