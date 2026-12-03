@@ -2,12 +2,14 @@ import { createRouter, createWebHistory } from 'vue-router'
 import { useAuthStore } from '../stores/auth'
 import LoginPage from '../pages/LoginPage.vue'
 import DashboardPage from '../pages/DashboardPage.vue'
+import VenuesPage from '../pages/VenuesPage.vue'
 
 const router = createRouter({
   history: createWebHistory(),
   routes: [
     { path: '/masuk', name: 'login', component: LoginPage, meta: { guest: true } },
     { path: '/', name: 'dashboard', component: DashboardPage },
+    { path: '/tempat', name: 'venues', component: VenuesPage },
   ],
 })
 

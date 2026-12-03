@@ -19,6 +19,7 @@ async function logout() {
           <span class="text-lg font-semibold text-emerald-600">Lapangku</span>
           <nav class="flex gap-4 text-sm">
             <RouterLink to="/" class="text-slate-600 hover:text-emerald-600">Dashboard</RouterLink>
+            <RouterLink to="/tempat" class="text-slate-600 hover:text-emerald-600">Tempat</RouterLink>
           </nav>
         </div>
 
