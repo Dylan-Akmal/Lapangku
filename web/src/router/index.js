@@ -3,6 +3,7 @@ import { useAuthStore } from '../stores/auth'
 import LoginPage from '../pages/LoginPage.vue'
 import DashboardPage from '../pages/DashboardPage.vue'
 import VenuesPage from '../pages/VenuesPage.vue'
+import CourtsPage from '../pages/CourtsPage.vue'
 
 const router = createRouter({
   history: createWebHistory(),
@@ -10,6 +11,7 @@ const router = createRouter({
     { path: '/masuk', name: 'login', component: LoginPage, meta: { guest: true } },
     { path: '/', name: 'dashboard', component: DashboardPage },
     { path: '/tempat', name: 'venues', component: VenuesPage },
+    { path: '/tempat/:venueId/lapangan', name: 'courts', component: CourtsPage },
   ],
 })
 
