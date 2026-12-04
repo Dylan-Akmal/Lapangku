@@ -20,7 +20,7 @@ class CreateBookingController extends Controller
         $booking = $bookings->create($court, $request->user(), $data);
 
         return response()->json([
-            'booking' => new BookingResource($booking->load('court.venue')),
+            'booking' => (new BookingResource($booking->load('court.venue')))->withPaymentInfo(),
         ], 201);
     }
 }
