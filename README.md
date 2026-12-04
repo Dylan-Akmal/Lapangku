@@ -2,7 +2,11 @@
 
 ![Backend Tests](https://github.com/Dylan-Akmal/Lapangku/actions/workflows/backend-tests.yml/badge.svg)
 
-Aplikasi booking sewa lapangan olahraga. Pelanggan mencari dan memesan lapangan lewat aplikasi mobile, pemilik lapangan mengelola tempat, jadwal, pembayaran, dan laporan lewat web.
+Sistem pemesanan sewa lapangan olahraga. Pemilik lapangan mengelola tempat, jadwal, harga, dan pembayaran lewat aplikasi web, sementara pelanggan menelusuri lapangan dan memesan lewat aplikasi mobile.
+
+Dibangun dengan Laravel 12 (REST API + Sanctum), Vue 3 + Vite + Tailwind untuk web pemilik, dan Flutter untuk aplikasi pelanggan. Backend tercakup 407 tes otomatis yang dijalankan di GitHub Actions.
+
+**Yang sudah berjalan:** autentikasi dua peran, katalog publik, ketersediaan jadwal per jam, pemesanan dengan penguncian slot, pembayaran lewat bukti transfer, verifikasi pemilik, pembatalan sesuai kebijakan, kedaluwarsa otomatis, dan laporan pendapatan serta okupansi.
 
 ## Teknologi
 
@@ -121,6 +125,28 @@ Di server, jalankan penjadwal Laravel dengan satu entri cron:
 ```bash
 * * * * * cd /path/ke/backend && php artisan schedule:run >> /dev/null 2>&1
 ```
+
+## Tampilan
+
+Dashboard pemilik dengan ringkasan hari ini dan pemesanan terdekat:
+
+![Dashboard pemilik](docs/screenshots/dashboard.png)
+
+Pengelolaan tempat, lengkap dengan jam buka dan kebijakan pembatalan:
+
+![Halaman tempat](docs/screenshots/tempat.png)
+
+Daftar pemesanan dengan penyaring tempat, tanggal, status, dan penanda bukti yang perlu diperiksa:
+
+![Halaman pemesanan](docs/screenshots/pemesanan.png)
+
+Pemilik memeriksa bukti transfer, lalu memverifikasi atau menolaknya dengan alasan:
+
+![Verifikasi pembayaran](docs/screenshots/verifikasi.png)
+
+Laporan bulanan: pendapatan, jumlah pemesanan per status, tingkat okupansi, dan rincian per lapangan.
+
+![Laporan bulanan](docs/screenshots/laporan.png)
 
 ## Aplikasi Web Pemilik
 
