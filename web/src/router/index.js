@@ -5,6 +5,7 @@ import DashboardPage from '../pages/DashboardPage.vue'
 import VenuesPage from '../pages/VenuesPage.vue'
 import CourtsPage from '../pages/CourtsPage.vue'
 import CourtSchedulePage from '../pages/CourtSchedulePage.vue'
+import BookingsPage from '../pages/BookingsPage.vue'
 
 const router = createRouter({
   history: createWebHistory(),
@@ -14,6 +15,7 @@ const router = createRouter({
     { path: '/tempat', name: 'venues', component: VenuesPage },
     { path: '/tempat/:venueId/lapangan', name: 'courts', component: CourtsPage },
     { path: '/lapangan/:courtId/jadwal', name: 'court-schedule', component: CourtSchedulePage },
+    { path: '/pemesanan', name: 'bookings', component: BookingsPage },
   ],
 })
 
