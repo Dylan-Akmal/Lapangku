@@ -1,3 +1,42 @@
+class Payment {
+  Payment({
+    required this.id,
+    required this.amount,
+    required this.status,
+    required this.proofUrl,
+    required this.rejectReason,
+    required this.createdAt,
+  });
+
+  final int id;
+  final int amount;
+  final String status;
+  final String? proofUrl;
+  final String? rejectReason;
+  final String? createdAt;
+
+  bool get isPending => status == 'pending';
+  bool get isRejected => status == 'rejected';
+
+  String get statusLabel => switch (status) {
+        'pending' => 'Menunggu diperiksa pemilik',
+        'verified' => 'Pembayaran diverifikasi',
+        'rejected' => 'Bukti ditolak',
+        _ => status,
+      };
+
+  factory Payment.fromJson(Map<String, dynamic> json) {
+    return Payment(
+      id: json['id'] as int,
+      amount: (json['amount'] as num?)?.toInt() ?? 0,
+      status: json['status'] as String,
+      proofUrl: json['proof_url'] as String?,
+      rejectReason: json['reject_reason'] as String?,
+      createdAt: json['created_at'] as String?,
+    );
+  }
+}
+
 class PaymentInfo {
   PaymentInfo({
     required this.bankName,
@@ -36,9 +75,13 @@ class Booking {
     required this.totalPrice,
     required this.notes,
     required this.expiresAt,
+    required this.cancelReason,
     required this.courtName,
     required this.venueName,
+    required this.venueAddress,
+    required this.cancellationHours,
     required this.paymentInfo,
+    required this.payments,
   });
 
   final int id;
@@ -51,13 +94,27 @@ class Booking {
   final int totalPrice;
   final String? notes;
   final String? expiresAt;
+  final String? cancelReason;
   final String? courtName;
   final String? venueName;
+  final String? venueAddress;
+  final int cancellationHours;
 
   /// Hanya ada selama pemesanan masih menunggu pembayaran.
   final PaymentInfo? paymentInfo;
+  final List<Payment> payments;
 
   bool get isPendingPayment => status == 'pending_payment';
+  bool get isConfirmed => status == 'confirmed';
+  bool get canCancel => isPendingPayment || isConfirmed;
+
+  /// Bukti terakhir yang sedang menunggu diperiksa pemilik.
+  Payment? get pendingPayment {
+    for (final payment in payments) {
+      if (payment.isPending) return payment;
+    }
+    return null;
+  }
 
   String get statusLabel => switch (status) {
         'pending_payment' => 'Menunggu pembayaran',
@@ -84,9 +141,15 @@ class Booking {
       totalPrice: (json['total_price'] as num?)?.toInt() ?? 0,
       notes: json['notes'] as String?,
       expiresAt: json['expires_at'] as String?,
+      cancelReason: json['cancel_reason'] as String?,
       courtName: court?['name'] as String?,
       venueName: venue?['name'] as String?,
+      venueAddress: venue?['address'] as String?,
+      cancellationHours: (venue?['cancellation_hours'] as num?)?.toInt() ?? 24,
       paymentInfo: payment == null ? null : PaymentInfo.fromJson(payment),
+      payments: ((json['payments'] as List?) ?? [])
+          .map((item) => Payment.fromJson(item as Map<String, dynamic>))
+          .toList(),
     );
   }
 }

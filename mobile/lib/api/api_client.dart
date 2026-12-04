@@ -29,6 +29,10 @@ class ApiClient {
 
   bool get isLoggedIn => _token != null;
 
+  /// Header untuk memuat berkas terlindungi, misalnya gambar bukti transfer.
+  Map<String, String> get authHeaders =>
+      _token == null ? {} : {'Authorization': 'Bearer $_token'};
+
   /// Dipanggil sekali saat aplikasi mulai, untuk memulihkan token tersimpan.
   Future<void> loadToken() async {
     final prefs = await SharedPreferences.getInstance();
@@ -76,6 +80,21 @@ class ApiClient {
       headers: _headers(json: true),
       body: body == null ? null : jsonEncode(body),
     );
+
+    return _decode(response);
+  }
+
+  /// Kirim satu berkas sebagai form-data, dipakai untuk bukti pembayaran.
+  Future<Map<String, dynamic>> uploadFile(
+    String path,
+    String field,
+    String filePath,
+  ) async {
+    final request = http.MultipartRequest('POST', _uri(path))
+      ..headers.addAll(_headers())
+      ..files.add(await http.MultipartFile.fromPath(field, filePath));
+
+    final response = await http.Response.fromStream(await request.send());
 
     return _decode(response);
   }

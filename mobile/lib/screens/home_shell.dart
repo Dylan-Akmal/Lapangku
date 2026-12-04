@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import 'bookings_screen.dart';
 import 'profile_screen.dart';
 import 'venues_screen.dart';
 
@@ -13,8 +14,13 @@ class HomeShell extends StatefulWidget {
 class _HomeShellState extends State<HomeShell> {
   int _index = 0;
 
-  // Tab pesanan ditambahkan di tahap berikutnya.
-  static const _screens = [VenuesScreen(), ProfileScreen()];
+  final _bookingsKey = GlobalKey<BookingsScreenState>();
+
+  late final List<Widget> _screens = [
+    const VenuesScreen(),
+    BookingsScreen(key: _bookingsKey),
+    const ProfileScreen(),
+  ];
 
   @override
   Widget build(BuildContext context) {
@@ -22,12 +28,22 @@ class _HomeShellState extends State<HomeShell> {
       body: IndexedStack(index: _index, children: _screens),
       bottomNavigationBar: NavigationBar(
         selectedIndex: _index,
-        onDestinationSelected: (value) => setState(() => _index = value),
+        onDestinationSelected: (value) {
+          setState(() => _index = value);
+
+          // Daftar pesanan disegarkan tiap kali tabnya dibuka.
+          if (value == 1) _bookingsKey.currentState?.load();
+        },
         destinations: const [
           NavigationDestination(
             icon: Icon(Icons.search_outlined),
             selectedIcon: Icon(Icons.search),
             label: 'Cari',
+          ),
+          NavigationDestination(
+            icon: Icon(Icons.receipt_long_outlined),
+            selectedIcon: Icon(Icons.receipt_long),
+            label: 'Pesanan',
           ),
           NavigationDestination(
             icon: Icon(Icons.person_outline),
