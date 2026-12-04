@@ -4,6 +4,8 @@ import '../api/api_client.dart';
 import '../models/availability.dart';
 import '../models/venue.dart';
 import '../utils/format.dart';
+import 'booking_result_screen.dart';
+import 'booking_sheet.dart';
 
 class VenueDetailScreen extends StatefulWidget {
   const VenueDetailScreen({super.key, required this.venueId, required this.venueName});
@@ -117,6 +119,32 @@ class _VenueDetailScreenState extends State<VenueDetailScreen> {
       setState(() => _selectedDate = picked);
       _loadSlots();
     }
+  }
+
+  Future<void> _startBooking(int slotIndex) async {
+    final court = _selectedCourt;
+    final slots = _availability?.slots;
+
+    if (court == null || slots == null) return;
+
+    final booking = await showBookingSheet(
+      context,
+      court: court,
+      date: _isoDate,
+      slots: slots,
+      startIndex: slotIndex,
+    );
+
+    if (booking == null || !mounted) return;
+
+    // Jam yang baru dipesan harus langsung tampil merah.
+    await _loadSlots();
+
+    if (!mounted) return;
+
+    await Navigator.of(context).push(
+      MaterialPageRoute(builder: (_) => BookingResultScreen(booking: booking)),
+    );
   }
 
   @override
@@ -258,7 +286,10 @@ class _VenueDetailScreenState extends State<VenueDetailScreen> {
         Wrap(
           spacing: 8,
           runSpacing: 8,
-          children: [for (final slot in slots) _SlotTile(slot: slot)],
+          children: [
+            for (var i = 0; i < slots.length; i++)
+              _SlotTile(slot: slots[i], onTap: () => _startBooking(i)),
+          ],
         ),
         const SizedBox(height: 16),
         Wrap(
@@ -277,9 +308,10 @@ class _VenueDetailScreenState extends State<VenueDetailScreen> {
 }
 
 class _SlotTile extends StatelessWidget {
-  const _SlotTile({required this.slot});
+  const _SlotTile({required this.slot, required this.onTap});
 
   final Slot slot;
+  final VoidCallback onTap;
 
   @override
   Widget build(BuildContext context) {
@@ -299,14 +331,7 @@ class _SlotTile extends StatelessWidget {
     }
 
     return GestureDetector(
-      onTap: slot.isAvailable
-          ? () {
-              // Layar pemesanan dibuat di tahap berikutnya.
-              ScaffoldMessenger.of(context).showSnackBar(
-                SnackBar(content: Text('Pemesanan jam ${slot.start} segera hadir.')),
-              );
-            }
-          : null,
+      onTap: slot.isAvailable ? onTap : null,
       child: Container(
         width: 104,
         padding: const EdgeInsets.symmetric(vertical: 8, horizontal: 10),
