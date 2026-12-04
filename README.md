@@ -122,6 +122,16 @@ Di server, jalankan penjadwal Laravel dengan satu entri cron:
 * * * * * cd /path/ke/backend && php artisan schedule:run >> /dev/null 2>&1
 ```
 
+## Aplikasi Web Pemilik
+
+```bash
+cd web
+npm install
+npm run dev
+```
+
+Buka `http://localhost:5173` dan masuk dengan akun pemilik dari data demo. Alamat API diatur lewat `web/.env` (`VITE_API_URL`).
+
 ## Status
 
-Backend selesai dan teruji otomatis: autentikasi, pengelolaan tempat dan lapangan, aturan harga, penutupan, katalog publik, ketersediaan jadwal, pemesanan, pembayaran, verifikasi, pembatalan, kedaluwarsa otomatis, dan laporan pemilik. Berikutnya: aplikasi web Vue 3 untuk pemilik dan aplikasi mobile Flutter untuk pelanggan.
+Backend selesai dan teruji otomatis. Aplikasi web pemilik (Vue 3 + Vite + Tailwind) sudah mencakup masuk, dashboard, pengelolaan tempat dan lapangan, aturan harga, penutupan, pemesanan dengan verifikasi pembayaran, dan laporan bulanan. Berikutnya: aplikasi mobile Flutter untuk pelanggan.
