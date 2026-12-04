@@ -21,6 +21,7 @@ async function logout() {
             <RouterLink to="/" class="text-slate-600 hover:text-emerald-600">Dashboard</RouterLink>
             <RouterLink to="/tempat" class="text-slate-600 hover:text-emerald-600">Tempat</RouterLink>
             <RouterLink to="/pemesanan" class="text-slate-600 hover:text-emerald-600">Pemesanan</RouterLink>
+            <RouterLink to="/laporan" class="text-slate-600 hover:text-emerald-600">Laporan</RouterLink>
           </nav>
         </div>
 
