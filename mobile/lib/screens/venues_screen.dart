@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import '../api/api_client.dart';
 import '../models/venue.dart';
 import '../utils/format.dart';
+import 'venue_detail_screen.dart';
 
 class VenuesScreen extends StatefulWidget {
   const VenuesScreen({super.key});
@@ -192,9 +193,13 @@ class _VenueCard extends StatelessWidget {
       clipBehavior: Clip.antiAlias,
       child: InkWell(
         onTap: () {
-          // Layar detail dibuat di tahap berikutnya.
-          ScaffoldMessenger.of(context).showSnackBar(
-            SnackBar(content: Text('Detail ${venue.name} segera hadir.')),
+          Navigator.of(context).push(
+            MaterialPageRoute(
+              builder: (_) => VenueDetailScreen(
+                venueId: venue.id,
+                venueName: venue.name,
+              ),
+            ),
           );
         },
         child: Padding(
