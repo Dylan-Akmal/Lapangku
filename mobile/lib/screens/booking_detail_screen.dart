@@ -383,7 +383,7 @@ class _BookingDetailScreenState extends State<BookingDetailScreen> {
                   headers: ApiClient.instance.authHeaders,
                   height: 220,
                   fit: BoxFit.cover,
-                  errorBuilder: (_, __, ___) => const Text('Bukti tidak dapat dimuat.'),
+                  errorBuilder: (_, _, _) => const Text('Bukti tidak dapat dimuat.'),
                 ),
               ),
             ],

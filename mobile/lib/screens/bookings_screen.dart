@@ -61,7 +61,7 @@ class BookingsScreenState extends State<BookingsScreen> {
 
     try {
       final data = await ApiClient.instance.get('/bookings', {
-        if (_status != null) 'status': _status!,
+        'status': ?_status,
       });
 
       setState(() {

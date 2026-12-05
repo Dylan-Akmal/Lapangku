@@ -54,7 +54,7 @@ class _VenuesScreenState extends State<VenuesScreen> {
     try {
       final data = await ApiClient.instance.get('/venues', {
         if (_searchController.text.isNotEmpty) 'search': _searchController.text,
-        if (_selectedCity case final city?) 'city': city,
+        'city': ?_selectedCity,
       });
 
       setState(() {
