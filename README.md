@@ -148,6 +148,24 @@ Laporan bulanan: pendapatan, jumlah pemesanan per status, tingkat okupansi, dan 
 
 ![Laporan bulanan](docs/screenshots/laporan.png)
 
+### Aplikasi Pelanggan
+
+Pelanggan menelusuri lapangan tanpa perlu akun, lengkap dengan harga mulai dan rating:
+
+![Daftar lapangan](docs/screenshots/mobile-cari.png)
+
+Jadwal per jam menampilkan status dan harga yang sudah mengikuti aturan jam sibuk:
+
+![Jadwal per jam](docs/screenshots/mobile-jadwal.png)
+
+Memesan dilakukan dari slot yang dipilih, dengan durasi maksimal mengikuti jam kosong berikutnya:
+
+![Lembar pemesanan](docs/screenshots/mobile-pesan.png)
+
+Setelah memesan, pelanggan menerima kode pesanan, rekening tujuan, dan batas waktu bayar:
+
+![Detail pesanan](docs/screenshots/mobile-pesanan.png)
+
 ## Aplikasi Web Pemilik
 
 ```bash
@@ -158,6 +176,16 @@ npm run dev
 
 Buka `http://localhost:5173` dan masuk dengan akun pemilik dari data demo. Alamat API diatur lewat `web/.env` (`VITE_API_URL`).
 
+## Aplikasi Mobile Pelanggan
+
+```bash
+cd mobile
+flutter pub get
+flutter run
+```
+
+Alamat API diatur di `mobile/lib/config.dart`. Emulator Android memakai `http://10.0.2.2:8000/api`, karena `127.0.0.1` di dalam emulator menunjuk ke emulator itu sendiri, bukan ke komputer host. Untuk perangkat fisik, ganti dengan alamat IP komputer di jaringan yang sama.
+
 ## Status
 
-Backend selesai dan teruji otomatis. Aplikasi web pemilik (Vue 3 + Vite + Tailwind) sudah mencakup masuk, dashboard, pengelolaan tempat dan lapangan, aturan harga, penutupan, pemesanan dengan verifikasi pembayaran, dan laporan bulanan. Berikutnya: aplikasi mobile Flutter untuk pelanggan.
+Ketiga bagian selesai. Backend Laravel 12 dengan 407 tes otomatis, aplikasi web Vue 3 untuk pemilik, dan aplikasi mobile Flutter untuk pelanggan, mencakup seluruh siklus dari penelusuran lapangan sampai verifikasi pembayaran dan pembatalan.
