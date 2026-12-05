@@ -92,6 +92,10 @@ Akun contoh (kata sandi semuanya `rahasia123`):
 | POST | `/api/bookings/{id}/review` | Tulis ulasan untuk pemesanan yang sudah selesai | Ya (pelanggan) |
 | PUT | `/api/reviews/{id}` | Ubah ulasan sendiri | Ya (pelanggan) |
 | DELETE | `/api/reviews/{id}` | Hapus ulasan sendiri | Ya (pelanggan) |
+| GET | `/api/favorites` | Daftar tempat favorit | Ya (pelanggan) |
+| GET | `/api/venues/{id}/favorite` | Apakah tempat ini difavoritkan | Ya (pelanggan) |
+| POST | `/api/venues/{id}/favorite` | Tambahkan ke favorit | Ya (pelanggan) |
+| DELETE | `/api/venues/{id}/favorite` | Hapus dari favorit | Ya (pelanggan) |
 | POST | `/api/bookings/{id}/payments` | Unggah bukti transfer (gambar, maks 4 MB) | Ya (pelanggan) |
 | GET | `/api/payments/{id}/proof` | Lihat bukti transfer (hanya pemesan dan pemilik tempat) | Ya |
 | GET | `/api/owner/venues` | Daftar tempat milik pemilik (cari dengan `?search=`, 10 per halaman) | Ya (pemilik) |
