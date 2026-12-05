@@ -2,8 +2,10 @@ import 'package:flutter/material.dart';
 
 import '../api/api_client.dart';
 import '../models/availability.dart';
+import '../models/review.dart';
 import '../models/venue.dart';
 import '../utils/format.dart';
+import '../widgets/star_rating.dart';
 import 'booking_result_screen.dart';
 import 'booking_sheet.dart';
 
@@ -23,6 +25,9 @@ class _VenueDetailScreenState extends State<VenueDetailScreen> {
   DateTime _selectedDate = DateTime.now();
 
   Availability? _availability;
+  List<Review> _reviews = [];
+  int _reviewsTotal = 0;
+
   bool _loadingDetail = true;
   bool _loadingSlots = false;
   String? _error;
@@ -54,6 +59,8 @@ class _VenueDetailScreenState extends State<VenueDetailScreen> {
         _loadingDetail = false;
       });
 
+      _loadReviews();
+
       if (_selectedCourt != null) {
         _loadSlots();
       }
@@ -67,6 +74,24 @@ class _VenueDetailScreenState extends State<VenueDetailScreen> {
         _error = 'Tidak dapat terhubung ke server.';
         _loadingDetail = false;
       });
+    }
+  }
+
+  /// Ulasan bersifat pelengkap, jadi kegagalannya tidak mengganggu halaman.
+  Future<void> _loadReviews() async {
+    try {
+      final data = await ApiClient.instance.get('/venues/${widget.venueId}/reviews');
+
+      if (!mounted) return;
+
+      setState(() {
+        _reviews = ((data['data'] as List?) ?? [])
+            .map((item) => Review.fromJson(item as Map<String, dynamic>))
+            .toList();
+        _reviewsTotal = (data['meta']?['total'] as num?)?.toInt() ?? _reviews.length;
+      });
+    } catch (_) {
+      // Diabaikan dengan sengaja.
     }
   }
 
@@ -214,6 +239,10 @@ class _VenueDetailScreenState extends State<VenueDetailScreen> {
           'Pembatalan paling lambat ${detail.cancellationHours} jam sebelum main.',
           style: theme.textTheme.bodySmall?.copyWith(color: Colors.grey),
         ),
+
+        const Divider(height: 28),
+        _buildReviews(theme),
+
         const Divider(height: 28),
         Text('Pilih lapangan', style: theme.textTheme.titleMedium),
         const SizedBox(height: 8),
@@ -241,6 +270,77 @@ class _VenueDetailScreenState extends State<VenueDetailScreen> {
           const SizedBox(height: 12),
           _buildSlots(),
         ],
+      ],
+    );
+  }
+
+  Widget _buildReviews(ThemeData theme) {
+    if (_reviews.isEmpty) {
+      return Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Text('Ulasan', style: theme.textTheme.titleMedium),
+          const SizedBox(height: 6),
+          Text(
+            'Belum ada ulasan. Jadilah yang pertama setelah main di sini.',
+            style: theme.textTheme.bodySmall?.copyWith(color: Colors.grey),
+          ),
+        ],
+      );
+    }
+
+    // Cukup tiga ulasan terbaru supaya halaman tidak kepanjangan.
+    final shown = _reviews.take(3).toList();
+    final sisa = _reviewsTotal - shown.length;
+
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Row(
+          children: [
+            Text('Ulasan', style: theme.textTheme.titleMedium),
+            const SizedBox(width: 8),
+            Text('($_reviewsTotal)', style: theme.textTheme.bodySmall),
+          ],
+        ),
+        const SizedBox(height: 10),
+        for (final review in shown) ...[
+          Container(
+            margin: const EdgeInsets.only(bottom: 10),
+            padding: const EdgeInsets.all(12),
+            decoration: BoxDecoration(
+              color: const Color(0xFFF8FAFC),
+              borderRadius: BorderRadius.circular(12),
+            ),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Row(
+                  children: [
+                    StarRating(rating: review.rating, size: 14),
+                    const SizedBox(width: 8),
+                    Expanded(
+                      child: Text(
+                        review.userName ?? 'Pelanggan',
+                        style: theme.textTheme.bodySmall,
+                        overflow: TextOverflow.ellipsis,
+                      ),
+                    ),
+                  ],
+                ),
+                if (review.comment != null) ...[
+                  const SizedBox(height: 6),
+                  Text(review.comment!, style: theme.textTheme.bodyMedium),
+                ],
+              ],
+            ),
+          ),
+        ],
+        if (sisa > 0)
+          Text(
+            'dan $sisa ulasan lainnya',
+            style: theme.textTheme.bodySmall?.copyWith(color: Colors.grey),
+          ),
       ],
     );
   }
