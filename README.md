@@ -4,9 +4,9 @@
 
 Sistem pemesanan sewa lapangan olahraga. Pemilik lapangan mengelola tempat, jadwal, harga, dan pembayaran lewat aplikasi web, sementara pelanggan menelusuri lapangan dan memesan lewat aplikasi mobile.
 
-Dibangun dengan Laravel 12 (REST API + Sanctum), Vue 3 + Vite + Tailwind untuk web pemilik, dan Flutter untuk aplikasi pelanggan. Backend tercakup 434 tes otomatis yang dijalankan di GitHub Actions.
+Dibangun dengan Laravel 12 (REST API + Sanctum), Vue 3 + Vite + Tailwind untuk web pemilik, dan Flutter untuk aplikasi pelanggan. Backend tercakup 449 tes otomatis yang dijalankan di GitHub Actions.
 
-**Yang sudah berjalan:** autentikasi dua peran, katalog publik, ketersediaan jadwal per jam, pemesanan dengan penguncian slot, pembayaran lewat bukti transfer, verifikasi pemilik, pembatalan sesuai kebijakan, kedaluwarsa otomatis, dan laporan pendapatan serta okupansi.
+**Yang sudah berjalan:** autentikasi dua peran, katalog publik, ketersediaan jadwal per jam, pemesanan dengan penguncian slot, pembayaran lewat bukti transfer, verifikasi pemilik, pembatalan sesuai kebijakan, kedaluwarsa otomatis, dan laporan pendapatan serta okupansi, ulasan pelanggan, dan tempat favorit.
 
 ## Teknologi
 
@@ -197,4 +197,4 @@ Alamat API diatur di `mobile/lib/config.dart`. Emulator Android memakai `http://
 
 ## Status
 
-Ketiga bagian selesai. Backend Laravel 12 dengan 434 tes otomatis, aplikasi web Vue 3 untuk pemilik, dan aplikasi mobile Flutter untuk pelanggan, mencakup seluruh siklus dari penelusuran lapangan sampai verifikasi pembayaran dan pembatalan.
+Ketiga bagian selesai. Backend Laravel 12 dengan 449 tes otomatis, aplikasi web Vue 3 untuk pemilik, dan aplikasi mobile Flutter untuk pelanggan, mencakup seluruh siklus dari penelusuran lapangan sampai verifikasi pembayaran dan pembatalan.
