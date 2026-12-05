@@ -4,8 +4,11 @@ import 'package:image_picker/image_picker.dart';
 
 import '../api/api_client.dart';
 import '../models/booking.dart';
+import '../models/review.dart';
 import '../utils/format.dart';
+import '../widgets/star_rating.dart';
 import '../widgets/status_chip.dart';
+import 'review_sheet.dart';
 
 class BookingDetailScreen extends StatefulWidget {
   const BookingDetailScreen({super.key, required this.bookingId});
@@ -18,6 +21,7 @@ class BookingDetailScreen extends StatefulWidget {
 
 class _BookingDetailScreenState extends State<BookingDetailScreen> {
   Booking? _booking;
+  Review? _review;
   bool _loading = true;
   bool _busy = false;
   String? _error;
@@ -36,11 +40,16 @@ class _BookingDetailScreenState extends State<BookingDetailScreen> {
 
     try {
       final data = await ApiClient.instance.get('/bookings/${widget.bookingId}');
+      final booking = Booking.fromJson(data['booking'] as Map<String, dynamic>);
 
       setState(() {
-        _booking = Booking.fromJson(data['booking'] as Map<String, dynamic>);
+        _booking = booking;
         _loading = false;
       });
+
+      if (booking.status == 'completed') {
+        await _loadReview();
+      }
     } on ApiException catch (e) {
       setState(() {
         _error = e.message;
@@ -54,9 +63,75 @@ class _BookingDetailScreenState extends State<BookingDetailScreen> {
     }
   }
 
+  /// Pemesanan yang belum diulas menjawab 404, dan itu bukan kesalahan.
+  Future<void> _loadReview() async {
+    try {
+      final data = await ApiClient.instance.get('/bookings/${widget.bookingId}/review');
+
+      if (mounted) {
+        setState(() => _review = Review.fromJson(data['review'] as Map<String, dynamic>));
+      }
+    } catch (_) {
+      if (mounted) setState(() => _review = null);
+    }
+  }
+
   void _notify(String message) {
     if (!mounted) return;
     ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(message)));
+  }
+
+  Future<void> _writeReview() async {
+    final review = await showReviewSheet(
+      context,
+      bookingId: widget.bookingId,
+      existing: _review,
+    );
+
+    if (review == null) return;
+
+    setState(() => _review = review);
+    _notify(
+      _review == null
+          ? 'Ulasan tersimpan.'
+          : 'Terima kasih, ulasan Anda sudah tersimpan.',
+    );
+  }
+
+  Future<void> _deleteReview() async {
+    final confirmed = await showDialog<bool>(
+      context: context,
+      builder: (context) => AlertDialog(
+        title: const Text('Hapus ulasan?'),
+        content: const Text('Ulasan Anda akan dihapus dari halaman tempat ini.'),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.of(context).pop(false),
+            child: const Text('Urung'),
+          ),
+          FilledButton(
+            onPressed: () => Navigator.of(context).pop(true),
+            child: const Text('Hapus'),
+          ),
+        ],
+      ),
+    );
+
+    if (confirmed != true) return;
+
+    setState(() => _busy = true);
+
+    try {
+      await ApiClient.instance.delete('/reviews/${_review!.id}');
+      setState(() => _review = null);
+      _notify('Ulasan berhasil dihapus.');
+    } on ApiException catch (e) {
+      _notify(e.message);
+    } catch (_) {
+      _notify('Gagal menghapus ulasan.');
+    } finally {
+      if (mounted) setState(() => _busy = false);
+    }
   }
 
   Future<void> _uploadProof(ImageSource source) async {
@@ -229,6 +304,11 @@ class _BookingDetailScreenState extends State<BookingDetailScreen> {
           if (booking.notes != null) _row(theme, 'Catatan', booking.notes!),
         ]),
 
+        if (booking.status == 'completed') ...[
+          const SizedBox(height: 16),
+          _buildReviewCard(theme),
+        ],
+
         if (booking.cancelReason != null) ...[
           const SizedBox(height: 12),
           Container(
@@ -341,6 +421,50 @@ class _BookingDetailScreenState extends State<BookingDetailScreen> {
         const SizedBox(height: 24),
       ],
     );
+  }
+
+  Widget _buildReviewCard(ThemeData theme) {
+    final review = _review;
+
+    if (review == null) {
+      return _card(theme, 'Ulasan Anda', [
+        Text(
+          'Bagikan pengalaman Anda supaya pemain lain terbantu.',
+          style: theme.textTheme.bodyMedium,
+        ),
+        const SizedBox(height: 12),
+        SizedBox(
+          width: double.infinity,
+          child: FilledButton.icon(
+            onPressed: _busy ? null : _writeReview,
+            icon: const Icon(Icons.rate_review_outlined),
+            label: const Text('Tulis ulasan'),
+          ),
+        ),
+      ]);
+    }
+
+    return _card(theme, 'Ulasan Anda', [
+      StarRating(rating: review.rating, size: 20),
+      if (review.comment != null) ...[
+        const SizedBox(height: 8),
+        Text(review.comment!, style: theme.textTheme.bodyMedium),
+      ],
+      const SizedBox(height: 10),
+      Row(
+        children: [
+          TextButton(
+            onPressed: _busy ? null : _writeReview,
+            child: const Text('Ubah'),
+          ),
+          TextButton(
+            onPressed: _busy ? null : _deleteReview,
+            style: TextButton.styleFrom(foregroundColor: Colors.red),
+            child: const Text('Hapus'),
+          ),
+        ],
+      ),
+    ]);
   }
 
   Widget _card(ThemeData theme, String title, List<Widget> children) {
