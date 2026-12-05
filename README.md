@@ -87,6 +87,11 @@ Akun contoh (kata sandi semuanya `rahasia123`):
 | GET | `/api/bookings` | Riwayat pemesanan (`?status=`, `?upcoming=true`, 10 per halaman) | Ya (pelanggan) |
 | GET | `/api/bookings/{id}` | Detail pemesanan beserta info rekening saat menunggu pembayaran | Ya (pelanggan) |
 | POST | `/api/bookings/{id}/cancel` | Batalkan pemesanan (mengikuti kebijakan jam tempat) | Ya (pelanggan) |
+| GET | `/api/venues/{id}/reviews` | Ulasan sebuah tempat | Tidak |
+| GET | `/api/bookings/{id}/review` | Ulasan milik sendiri untuk satu pemesanan | Ya (pelanggan) |
+| POST | `/api/bookings/{id}/review` | Tulis ulasan untuk pemesanan yang sudah selesai | Ya (pelanggan) |
+| PUT | `/api/reviews/{id}` | Ubah ulasan sendiri | Ya (pelanggan) |
+| DELETE | `/api/reviews/{id}` | Hapus ulasan sendiri | Ya (pelanggan) |
 | POST | `/api/bookings/{id}/payments` | Unggah bukti transfer (gambar, maks 4 MB) | Ya (pelanggan) |
 | GET | `/api/payments/{id}/proof` | Lihat bukti transfer (hanya pemesan dan pemilik tempat) | Ya |
 | GET | `/api/owner/venues` | Daftar tempat milik pemilik (cari dengan `?search=`, 10 per halaman) | Ya (pemilik) |
