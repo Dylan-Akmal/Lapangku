@@ -1,6 +1,8 @@
 # Lapangku
 
 ![Backend Tests](https://github.com/Dylan-Akmal/Lapangku/actions/workflows/backend-tests.yml/badge.svg)
+[![Web Build](https://github.com/Dylan-Akmal/Lapangku/actions/workflows/web-build.yml/badge.svg)](https://github.com/Dylan-Akmal/Lapangku/actions/workflows/web-build.yml) 
+[![Mobile Checks](https://github.com/Dylan-Akmal/Lapangku/actions/workflows/mobile-checks.yml/badge.svg)](https://github.com/Dylan-Akmal/Lapangku/actions/workflows/mobile-checks.yml)
 
 Sistem pemesanan sewa lapangan olahraga. Pemilik lapangan mengelola tempat, jadwal, harga, dan pembayaran lewat aplikasi web, sementara pelanggan menelusuri lapangan dan memesan lewat aplikasi mobile.
 
