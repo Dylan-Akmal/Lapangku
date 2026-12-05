@@ -46,6 +46,10 @@ use App\Http\Controllers\Api\Customer\CreateReviewController;
 use App\Http\Controllers\Api\Customer\DeleteReviewController;
 use App\Http\Controllers\Api\Customer\ShowBookingReviewController;
 use App\Http\Controllers\Api\Customer\UpdateReviewController;
+use App\Http\Controllers\Api\Customer\AddFavoriteController;
+use App\Http\Controllers\Api\Customer\ListFavoritesController;
+use App\Http\Controllers\Api\Customer\RemoveFavoriteController;
+use App\Http\Controllers\Api\Customer\ShowFavoriteController;
 
 
 Route::get('/health', function () {
@@ -86,6 +90,10 @@ Route::middleware('auth:sanctum')->group(function () {
         Route::post('/bookings/{booking}/review', CreateReviewController::class)->whereNumber('booking');
         Route::put('/reviews/{review}', UpdateReviewController::class)->whereNumber('review');
         Route::delete('/reviews/{review}', DeleteReviewController::class)->whereNumber('review');
+        Route::get('/favorites', ListFavoritesController::class);
+        Route::get('/venues/{venue}/favorite', ShowFavoriteController::class)->whereNumber('venue');
+        Route::post('/venues/{venue}/favorite', AddFavoriteController::class)->whereNumber('venue');
+        Route::delete('/venues/{venue}/favorite', RemoveFavoriteController::class)->whereNumber('venue');
     });
 });
 
