@@ -4,10 +4,12 @@ import '../api/api_client.dart';
 import '../models/availability.dart';
 import '../models/review.dart';
 import '../models/venue.dart';
+import '../state/auth_state.dart';
 import '../utils/format.dart';
 import '../widgets/star_rating.dart';
 import 'booking_result_screen.dart';
 import 'booking_sheet.dart';
+
 
 class VenueDetailScreen extends StatefulWidget {
   const VenueDetailScreen({super.key, required this.venueId, required this.venueName});
@@ -30,6 +32,8 @@ class _VenueDetailScreenState extends State<VenueDetailScreen> {
 
   bool _loadingDetail = true;
   bool _loadingSlots = false;
+  bool _favorited = false;
+  bool _togglingFavorite = false;
   String? _error;
 
   @override
@@ -60,6 +64,7 @@ class _VenueDetailScreenState extends State<VenueDetailScreen> {
       });
 
       _loadReviews();
+      _loadFavorite();
 
       if (_selectedCourt != null) {
         _loadSlots();
@@ -74,6 +79,55 @@ class _VenueDetailScreenState extends State<VenueDetailScreen> {
         _error = 'Tidak dapat terhubung ke server.';
         _loadingDetail = false;
       });
+    }
+  }
+
+  Future<void> _loadFavorite() async {
+    if (!AuthState.instance.isLoggedIn) return;
+
+    try {
+      final data = await ApiClient.instance.get('/venues/${widget.venueId}/favorite');
+
+      if (mounted) {
+        setState(() => _favorited = data['favorited'] == true);
+      }
+    } catch (_) {
+      // Status favorit bukan hal kritis.
+    }
+  }
+
+  Future<void> _toggleFavorite() async {
+    if (!AuthState.instance.isLoggedIn) {
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(content: Text('Masuk dulu lewat tab Akun untuk menyimpan favorit.')),
+      );
+      return;
+    }
+
+    setState(() => _togglingFavorite = true);
+
+    try {
+      final path = '/venues/${widget.venueId}/favorite';
+
+      final data = _favorited
+          ? await ApiClient.instance.delete(path)
+          : await ApiClient.instance.post(path);
+
+      if (!mounted) return;
+
+      setState(() => _favorited = data['favorited'] == true);
+
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(content: Text('${data['message']}')),
+      );
+    } catch (_) {
+      if (mounted) {
+        ScaffoldMessenger.of(context).showSnackBar(
+          const SnackBar(content: Text('Gagal mengubah favorit.')),
+        );
+      }
+    } finally {
+      if (mounted) setState(() => _togglingFavorite = false);
     }
   }
 
@@ -175,7 +229,19 @@ class _VenueDetailScreenState extends State<VenueDetailScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(title: Text(widget.venueName)),
+      appBar: AppBar(
+        title: Text(widget.venueName),
+        actions: [
+          IconButton(
+            tooltip: _favorited ? 'Hapus dari favorit' : 'Simpan ke favorit',
+            onPressed: _togglingFavorite ? null : _toggleFavorite,
+            icon: Icon(
+              _favorited ? Icons.favorite : Icons.favorite_border,
+              color: _favorited ? Colors.redAccent : null,
+            ),
+          ),
+        ],
+      ),
       body: _buildBody(),
     );
   }

@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import 'bookings_screen.dart';
+import 'favorites_screen.dart';
 import 'profile_screen.dart';
 import 'venues_screen.dart';
 
@@ -14,10 +15,12 @@ class HomeShell extends StatefulWidget {
 class _HomeShellState extends State<HomeShell> {
   int _index = 0;
 
+  final _favoritesKey = GlobalKey<FavoritesScreenState>();
   final _bookingsKey = GlobalKey<BookingsScreenState>();
 
   late final List<Widget> _screens = [
     const VenuesScreen(),
+    FavoritesScreen(key: _favoritesKey),
     BookingsScreen(key: _bookingsKey),
     const ProfileScreen(),
   ];
@@ -31,14 +34,20 @@ class _HomeShellState extends State<HomeShell> {
         onDestinationSelected: (value) {
           setState(() => _index = value);
 
-          // Daftar pesanan disegarkan tiap kali tabnya dibuka.
-          if (value == 1) _bookingsKey.currentState?.load();
+          // Daftar disegarkan tiap kali tabnya dibuka.
+          if (value == 1) _favoritesKey.currentState?.load();
+          if (value == 2) _bookingsKey.currentState?.load();
         },
         destinations: const [
           NavigationDestination(
             icon: Icon(Icons.search_outlined),
             selectedIcon: Icon(Icons.search),
             label: 'Cari',
+          ),
+          NavigationDestination(
+            icon: Icon(Icons.favorite_border),
+            selectedIcon: Icon(Icons.favorite),
+            label: 'Favorit',
           ),
           NavigationDestination(
             icon: Icon(Icons.receipt_long_outlined),
