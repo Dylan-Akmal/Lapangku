@@ -41,6 +41,11 @@ use App\Http\Controllers\Api\Customer\CancelBookingController;
 use App\Http\Controllers\Api\Owner\Bookings\CancelVenueBookingController;
 use App\Http\Controllers\Api\Owner\Reports\ShowMonthlyReportController;
 use App\Http\Controllers\Api\Owner\Reports\ShowSummaryController;
+use App\Http\Controllers\Api\Catalog\ListVenueReviewsController;
+use App\Http\Controllers\Api\Customer\CreateReviewController;
+use App\Http\Controllers\Api\Customer\DeleteReviewController;
+use App\Http\Controllers\Api\Customer\ShowBookingReviewController;
+use App\Http\Controllers\Api\Customer\UpdateReviewController;
 
 
 Route::get('/health', function () {
@@ -56,6 +61,7 @@ Route::get('/sport-types', ListSportTypesController::class);
 
 Route::get('/venues', BrowseVenuesController::class);
 Route::get('/venues/{venue}', ViewVenueController::class)->whereNumber('venue');
+Route::get('/venues/{venue}/reviews', ListVenueReviewsController::class)->whereNumber('venue');
 Route::get('/cities', ListCitiesController::class);
 Route::get('/courts/{court}/availability', ShowAvailabilityController::class)->whereNumber('court');
 
@@ -76,6 +82,10 @@ Route::middleware('auth:sanctum')->group(function () {
         Route::get('/bookings/{booking}', ShowBookingController::class)->whereNumber('booking');
         Route::post('/bookings/{booking}/payments', UploadPaymentProofController::class)->whereNumber('booking');
         Route::post('/bookings/{booking}/cancel', CancelBookingController::class)->whereNumber('booking');
+        Route::get('/bookings/{booking}/review', ShowBookingReviewController::class)->whereNumber('booking');
+        Route::post('/bookings/{booking}/review', CreateReviewController::class)->whereNumber('booking');
+        Route::put('/reviews/{review}', UpdateReviewController::class)->whereNumber('review');
+        Route::delete('/reviews/{review}', DeleteReviewController::class)->whereNumber('review');
     });
 });
 
